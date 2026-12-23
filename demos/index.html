@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Webbyrå-demos — Förslag på nya hemsidor</title>
+<style>
+  :root { --bg:#f7f6f3; --fg:#1c1c1c; --muted:#6b6b6b; --card:#fff; --line:#e6e3dd; --accent:#1f4d3a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111211; --fg:#f1f0ec; --muted:#a3a39d; --card:#1a1b1a; --line:#2a2b29; --accent:#8fc7a8; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif; line-height:1.5; }
+  main { max-width:880px; margin:0 auto; padding:64px 24px; }
+  .eyebrow { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; }
+  h1 { font-size:clamp(32px,5vw,48px); letter-spacing:-.02em; margin:0 0 12px; }
+  .lead { color:var(--muted); font-size:18px; max-width:560px; margin:0 0 48px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+  a.card { display:block; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; text-decoration:none; color:inherit; transition:transform .15s ease, border-color .15s ease; }
+  a.card:hover { transform:translateY(-2px); border-color:var(--accent); }
+  .tag { display:inline-block; font-size:12px; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 10px; margin-bottom:14px; }
+  h2 { font-size:20px; margin:0 0 6px; }
+  .card p { color:var(--muted); margin:0 0 18px; font-size:15px; }
+  .cta { font-weight:600; color:var(--accent); }
+  footer { margin-top:56px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Webbyrå-fabriken</p>
+  <h1>Förslag på nya hemsidor</h1>
+  <p class="lead">Här ligger live-demos som tagits fram för lokala företag. Klicka på ett kort för att se hela förslaget.</p>
+  <div class="grid">
+    <a class="card" href="../nira-rorteknik-2026-12-23.html">
+      <span class="tag">VVS &amp; rörteknik</span>
+      <h2>NIRA Rörteknik AB</h2>
+      <p>Auktoriserad VVS &amp; rörteknik i Sollentuna &amp; Stockholm.</p>
+      <span class="cta">Se demon →</span>
+    </a>
+    <a class="card" href="../westers-elektriska-2026-12-23.html">
+      <span class="tag">Elektriker</span>
+      <h2>Westers Elektriska AB</h2>
+      <p>Elektriker i Sollentuna &amp; Stockholm (4,9 ★).</p>
+      <span class="cta">Se demon →</span>
+    </a>
+  </div>
+  <footer>Demoversioner – framtagna som förslag.</footer>
+</main>
+</body>
+</html>
