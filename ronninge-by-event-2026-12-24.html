@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rönninge By i Täby — Bröllop, Festlokal &amp; Företagsevent (4,8 ★)</title>
+  <meta name="description" content="Fira bröllop, familjefest eller företagsevent i en levande lantbruks- och kulturby i Täby. 4,8/5 på Google (28 omdömen). Begär prisuppskattning på 60 sekunder.">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --surface: #ffffff;
+      --ink: #241e19;
+      --muted: #665b52;
+      --earth: #3b2d22;
+      --earth-dark: #261c14;
+      --gold: #b8843b;
+      --gold-soft: #f6ecdc;
+      --border: #e5ddd2;
+      --radius: 16px;
+      --shadow: 0 12px 34px rgba(59, 45, 34, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      background: var(--earth-dark);
+      color: #e9dfd3;
+      font-size: 0.85rem;
+      padding: 8px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar a:hover { color: #f2cf9a; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--earth-dark);
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--earth);
+      color: #f6ecdc;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-family: -apple-system, sans-serif;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .nav-links a:hover { color: var(--earth-dark); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--earth);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(59, 45, 34, 0.22);
+    }
+    .btn-primary:hover { background: var(--earth-dark); transform: translateY(-1px); }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+    .btn-gold:hover { background: #9c6e2e; transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--earth-dark);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--earth); }
+    .btn-sm { padding: 9px 16px; font-size: 0.875rem; }
+
+    /* Hero */
+    .hero {
+      padding: 66px 0 58px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--gold-soft);
+      color: #7c541d;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2.05rem, 4.2vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      color: var(--earth-dark);
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 56ch;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .side-card {
+      background: var(--earth);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    .side-card h2 { margin: 0 0 8px; font-size: 1.3rem; color: #fff; }
+    .side-card p { margin: 0 0 18px; color: #dccfc1; font-size: 0.94rem; }
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+    .contact-row:hover { background: rgba(255, 255, 255, 0.15); }
+
+    section { padding: 62px 0; }
+    .section-head { max-width: 650px; margin-bottom: 34px; }
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      margin: 0 0 10px;
+      color: var(--earth-dark);
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 2px 10px rgba(59, 45, 34, 0.03);
+    }
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.18rem; color: var(--earth-dark); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    /* 60s Calculator */
+    .calc-band {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .calc-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+    }
+    .calc-group { margin-bottom: 18px; }
+    .calc-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--earth-dark);
+      margin-bottom: 8px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .chip.active { background: var(--earth); color: #fff; border-color: var(--earth); }
+    input[type="range"] { width: 100%; accent-color: var(--earth); }
+    select, input[type="text"], input[type="tel"], input[type="email"], input[type="date"], textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .calc-result {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .price-range {
+      font-family: Georgia, serif;
+      font-size: 2.05rem;
+      font-weight: 700;
+      color: var(--earth-dark);
+      margin: 6px 0 10px;
+    }
+    .calc-disclaimer {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--gold-soft);
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin: 14px 0 18px;
+    }
+
+    /* Form */
+    .form-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; gap: 14px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-grid label { display: block; font-size: 0.86rem; font-weight: 600; color: var(--earth-dark); margin-bottom: 5px; }
+    textarea { min-height: 96px; resize: vertical; }
+    .success-msg {
+      display: none;
+      background: #eaf7ef;
+      border: 1px solid #b5e0c5;
+      color: #165934;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.93rem;
+      font-weight: 500;
+    }
+
+    /* 3-in-1 Package Showcase */
+    .package-band {
+      background: #1d1611;
+      color: #f4ece3;
+      padding: 64px 0;
+    }
+    .package-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(184, 132, 59, 0.22);
+      color: #f2cf9a;
+      border: 1px solid rgba(184, 132, 59, 0.5);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .package-band h2 { color: #fff; margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2.15rem); }
+    .package-sub { color: #d1c2b2; max-width: 66ch; margin: 0 0 28px; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 26px; }
+    .pkg-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .pkg-card h3 { margin: 0 0 8px; color: #fff; font-size: 1.08rem; font-family: -apple-system, sans-serif; }
+    .pkg-card p { margin: 0; color: #d6c8ba; font-size: 0.92rem; }
+    .pkg-pricing {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 22px 26px;
+    }
+    .excl-pill {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      background: #140f0b;
+      color: #b4a393;
+      padding: 30px 0;
+      font-size: 0.86rem;
+    }
+    .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .calc-box, .form-wrap, .pkg-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .calc-box, .form-wrap { padding: 22px; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>Rönninge By · Levande lantbruks- och kulturby i Täby</div>
+      <div>
+        <a href="tel:+46700901394">070-090 13 94</a> ·
+        <a href="tel:+46702518116">070-251 81 16</a> ·
+        <a href="mailto:event@ronningeby.com">event@ronningeby.com</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">RB</span>
+        <span>Rönninge By</span>
+      </a>
+      <nav class="nav-links" aria-label="Huvudmeny">
+        <a href="#evenemang">Bröllop &amp; Event</a>
+        <a href="#kalkylator">60s-prisuppskattning</a>
+        <a href="#forfragan">Skicka förfrågan</a>
+        <a href="#paket">Om demolösningen</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#forfragan">Boka visning</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">★ 4,8 / 5 på Google · 28 omdömen · Täby</span>
+          <h1>Bröllop, fester och företagsevent i lantlig idyll</h1>
+          <p class="lead">
+            Rönninge By är en levande lantbruks- och kulturby i Täby — en unik inramning för bröllop med generös tillgång i 5 dagar, minnesvärda familjefester och inspirerande företagsevent.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#kalkylator">Få prisuppskattning på 60 sek</a>
+            <a class="btn btn-outline" href="#forfragan">Skicka datumförfrågan</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ Bröllop med tillgång i 5 dagar</span>
+            <span>✓ Företagsevent &amp; kickoffer</span>
+            <span>✓ Familjefester &amp; barnkalas</span>
+          </div>
+        </div>
+
+        <aside class="side-card" aria-label="Direktkontakt för event">
+          <h2>Planerar ni bröllop eller event?</h2>
+          <p>Hör av er direkt till vårt eventteam så kollar vi tillgängliga datum och skräddarsyr ett upplägg efter era önskemål.</p>
+          <a class="contact-row" href="mailto:event@ronningeby.com">
+            <span>event@ronningeby.com</span>
+            <span>Mejla →</span>
+          </a>
+          <a class="contact-row" href="tel:+46700901394">
+            <span>070-090 13 94</span>
+            <span>Ring →</span>
+          </a>
+          <a class="contact-row" href="tel:+46702518116">
+            <span>070-251 81 16</span>
+            <span>Ring →</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="evenemang">
+      <div class="container">
+        <div class="section-head">
+          <h2>En levande kulturby för livets stora stunder</h2>
+          <p>Vi anpassar upplägget efter ert sällskap — oavsett om ni planerar ett rustikt sommarbröllop eller en företagsdag i lugn miljö nära Stockholm.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-tag">Bröllop</div>
+            <h3>Bröllop på Rönninge By</h3>
+            <p>Fira i en genuin kulturmiljö med gott om tid att duka, dekorera och njuta — med tillgång till lokalen i 5 dagar så helgen blir helt stressfri.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">Företag</div>
+            <h3>Företagsevent &amp; konferens</h3>
+            <p>Lämna kontoret för en dag i lantlig ro. Perfekt för sommarfester, kickoffer, teambuilding och middagar i Täby.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">Privat</div>
+            <h3>Familjefester &amp; barnkalas</h3>
+            <p>Från jämna födelsedagar och dop till barnkalas bland gårdens djur — vi hjälper er skapa en varm och minnesvärd dag.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc-band" id="kalkylator">
+      <div class="container">
+        <div class="section-head">
+          <h2>Få en prisuppskattning på 60 sekunder</h2>
+          <p>Välj typ av tillställning, ungefärligt antal gäster och upplägg för att få ett snabbt riktpris och skicka er datumförfrågan.</p>
+        </div>
+        <div class="calc-box">
+          <div>
+            <div class="calc-group">
+              <label>1. Typ av evenemang</label>
+              <div class="chip-row" id="eventChips">
+                <button type="button" class="chip active" data-type="Bröllop (5 dagar)" data-base="28000" data-per="180">Bröllop</button>
+                <button type="button" class="chip" data-type="Företagsevent" data-base="14000" data-per="220">Företagsevent</button>
+                <button type="button" class="chip" data-type="Familjefest" data-base="11000" data-per="140">Familjefest</button>
+                <button type="button" class="chip" data-type="Barnkalas" data-base="3500" data-per="120">Barnkalas</button>
+              </div>
+            </div>
+            <div class="calc-group">
+              <label for="guestRange">2. Antal gäster: <strong id="guestLabel">70 gäster</strong></label>
+              <input id="guestRange" type="range" min="20" max="150" step="5" value="70">
+            </div>
+            <div class="calc-group">
+              <label for="setupSelect">3. Önskat upplägg</label>
+              <select id="setupSelect">
+                <option value="1">Festlokal (ni ordnar egen catering/dryck)</option>
+                <option value="1.45">Festlokal + hjälp med mat/upplägg</option>
+                <option value="1.7">Helhetsupplägg inkl. extra tid &amp; städning</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <span class="pill" style="margin-bottom:8px;">Snabb riktuppskattning</span>
+              <div id="calcSummary" style="font-weight:600;color:var(--muted);font-size:0.93rem;">Bröllop (5 dagar) · 70 gäster</div>
+              <div class="price-range" id="priceOutput">36 000 – 45 000 kr</div>
+              <div class="calc-disclaimer">
+                Exempelintervall i demoläge. I skarp drift kalibrerar vi kalkylatorn exakt efter Rönninge Bys egna prislistor och paket.
+              </div>
+            </div>
+            <a class="btn btn-primary" href="#forfragan" id="calcToForm">Skicka datumförfrågan med mitt val →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="forfragan">
+      <div class="container">
+        <div class="form-wrap">
+          <div>
+            <span class="pill">Kolla lediga datum</span>
+            <h2 style="margin:0 0 12px;font-size:1.85rem;color:var(--earth-dark);">Berätta om ert evenemang</h2>
+            <p style="color:var(--muted);margin:0 0 18px;">Skicka ert önskade datum och ungefärligt antal gäster så återkommer vi snabbt med tillgänglighet och förslag på visning i Täby.</p>
+            <p style="margin:0 0 8px;"><strong>Plats:</strong> Rönninge By, Täby</p>
+            <p style="margin:0 0 8px;"><strong>E-post:</strong> <a href="mailto:event@ronningeby.com">event@ronningeby.com</a></p>
+            <p style="margin:0;"><strong>Telefon:</strong> <a href="tel:+46700901394">070-090 13 94</a> / <a href="tel:+46702518116">070-251 81 16</a></p>
+          </div>
+
+          <form class="form-grid" id="eventForm">
+            <div class="field-row">
+              <div>
+                <label for="namn">Namn</label>
+                <input id="namn" type="text" placeholder="Ditt namn" required>
+              </div>
+              <div>
+                <label for="datum">Önskat datum</label>
+                <input id="datum" type="date">
+              </div>
+            </div>
+            <div class="field-row">
+              <div>
+                <label for="telefon">Telefon</label>
+                <input id="telefon" type="tel" placeholder="070-123 45 67" required>
+              </div>
+              <div>
+                <label for="epost">E-post</label>
+                <input id="epost" type="email" placeholder="namn@exempel.se" required>
+              </div>
+            </div>
+            <div>
+              <label for="meddelande">Önskemål &amp; antal gäster</label>
+              <textarea id="meddelande" placeholder="Berätta kort om ert bröllop, företagsevent eller er fest..." required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Skicka förfrågan</button>
+            <div class="success-msg" id="eventSuccess">
+              Tack! Er förfrågan är mottagen (demoläge — i skarp drift skickas den direkt till event@ronningeby.com).
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="package-band" id="paket">
+      <div class="container">
+        <span class="package-badge">Förhandsvisning av Kund- &amp; Jobbmaskinen (3-i-1)</span>
+        <h2>Ingår i ert kompletta 3-i-1-paket för Rönninge By</h2>
+        <p class="package-sub">
+          Vi ersätter inte bara den gamla iframe-sidan och PHP-felen — vi ger er en komplett boknings- och omdömesmotor som fångar varje bröllops- och eventförfrågan automatiskt.
+        </p>
+        <div class="pkg-grid">
+          <div class="pkg-card">
+            <h3>1. Modern hemsida + 60s-kalkylator</h3>
+            <p>100 % mobilanpassad sajt med korrekt UTF-8 (inga "R?nninge"-teckenfel eller synlig PHP-kod) plus interaktiv eventkalkylator som kvalificerar förfrågningar direkt.</p>
+          </div>
+          <div class="pkg-card">
+            <h3>2. AI-röstagent på missade samtal</h3>
+            <p>Svarar varmt på svenska när ni är ute på gården eller mitt i ett event — fångar namn, önskat datum, antal gäster och telefonnummer och skickar SMS-sammanfattning direkt.</p>
+          </div>
+          <div class="pkg-card">
+            <h3>3. Automatisk Google-recensionsmotor</h3>
+            <p>Efter varje lyckat bröllop eller företagsevent får arrangören en 1-klickslänk via SMS för att lämna en 5-stjärnig Google-recension, så ni klättrar högst upp i Täby.</p>
+          </div>
+        </div>
+        <div class="pkg-pricing">
+          <div>
+            <span class="excl-pill">Kommun-exklusivitet: Bara 1 festlokal/eventaktör i Täby</span>
+            <div style="font-size:1.35rem;font-weight:800;color:#fff;">Komplett 3-i-1-paket: 4 900 kr setup + 1 495 kr/mån</div>
+            <div style="font-size:0.9rem;color:#d1c2b2;margin-top:4px;">Baspaket (enbart hemsida + drift): 1 500 kr setup + 299 kr/mån</div>
+          </div>
+          <div style="font-size:0.9rem;color:#f4ece3;max-width:34ch;">
+            Framtaget av Gustav Ericsson. Vi samarbetar bara med <strong>1 aktör per bransch i kommunen</strong> — först till kvarn i Täby.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© Rönninge By · Täby</span>
+      <span>event@ronningeby.com · 070-090 13 94</span>
+    </div>
+  </footer>
+
+  <script>
+    let evType = 'Bröllop (5 dagar)';
+    let evBase = 28000;
+    let evPer = 180;
+    const rangeEl = document.getElementById('guestRange');
+    const guestLabel = document.getElementById('guestLabel');
+    const setupEl = document.getElementById('setupSelect');
+    const outEl = document.getElementById('priceOutput');
+    const sumEl = document.getElementById('calcSummary');
+    const msgEl = document.getElementById('meddelande');
+
+    function updateCalc() {
+      const guests = parseInt(rangeEl.value, 10);
+      const mult = parseFloat(setupEl.value);
+      guestLabel.textContent = guests + ' gäster';
+      const raw = (evBase + guests * evPer) * mult;
+      const min = Math.round(raw * 0.9 / 1000) * 1000;
+      const max = Math.round(raw * 1.15 / 1000) * 1000;
+      outEl.textContent = min.toLocaleString('sv-SE') + ' – ' + max.toLocaleString('sv-SE') + ' kr';
+      sumEl.textContent = evType + ' · ' + guests + ' gäster · ' + setupEl.options[setupEl.selectedIndex].text;
+    }
+
+    document.querySelectorAll('#eventChips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#eventChips .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        evType = btn.dataset.type;
+        evBase = parseInt(btn.dataset.base, 10);
+        evPer = parseInt(btn.dataset.per, 10);
+        updateCalc();
+      });
+    });
+    rangeEl.addEventListener('input', updateCalc);
+    setupEl.addEventListener('change', updateCalc);
+    document.getElementById('calcToForm').addEventListener('click', () => {
+      msgEl.value = 'Förfrågan från kalkylator: ' + sumEl.textContent + ' (riktuppskattning ' + outEl.textContent + ').';
+    });
+    document.getElementById('eventForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('eventSuccess').style.display = 'block';
+      e.target.reset();
+    });
+    updateCalc();
+  </script>
+</body>
+</html>

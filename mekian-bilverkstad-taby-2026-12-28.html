@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEKIAN Bilverkstad AB — Bilservice, reparationer &amp; rostskydd i Täby</title>
+  <meta name="description" content="MEKIAN Bilverkstad AB på Nytorpsvägen 2A i Täby. Bilservice och reparationer för alla bilmärken, rostskydd/underredsbehandling, däckbyte, balansering och däckförvaring. Lördagsöppet 10–16." />
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-soft: #eaedf2;
+      --primary: #141b24;
+      --primary-mid: #222e3d;
+      --accent: #d94e2a;
+      --accent-dark: #b63d1e;
+      --ink: #161c24;
+      --muted: #53606e;
+      --border: #d9e0e8;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(20, 27, 36, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .demo-bar {
+      background: var(--primary);
+      color: #dce4ee;
+      font-size: 0.875rem;
+      padding: 10px 0;
+      text-align: center;
+    }
+    .demo-bar strong { color: #ff9c7d; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 247, 250, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ff9c7d;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a { font-size: 0.94rem; font-weight: 600; color: var(--muted); transition: color .15s; }
+    nav a:hover { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: transform .12s, background .15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(217, 78, 42, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-dark { background: var(--primary); color: #fff; }
+    .btn-dark:hover { background: var(--primary-mid); }
+
+    .hero { padding: 64px 0 56px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fdeae4;
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.1vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 56ch;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.91rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card h2 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 0.93rem;
+    }
+    .hours-table td {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .hours-table td:last-child { text-align: right; font-weight: 700; color: var(--primary); }
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    section { padding: 64px 0; }
+    .section-head { max-width: 680px; margin-bottom: 34px; }
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2.section-title {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(20, 27, 36, 0.04);
+    }
+    .card h3 { font-size: 1.08rem; color: var(--primary); margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #fdeae4;
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    /* Calculator */
+    .calc-section {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .calc-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .calc-panel, .calc-result {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .field-group { margin-bottom: 22px; }
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .option-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .opt-btn {
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.89rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all .15s;
+    }
+    .opt-btn small { display: block; font-weight: 500; color: var(--muted); font-size: 0.77rem; margin-top: 2px; }
+    .opt-btn.active {
+      border-color: var(--accent);
+      background: #fdeae4;
+      color: var(--primary);
+    }
+    .check-list { display: grid; gap: 10px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: var(--bg);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .price-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .price-box .label { font-size: 0.84rem; opacity: 0.82; margin-bottom: 6px; }
+    .price-box .amount { font-size: 1.95rem; font-weight: 800; letter-spacing: -0.02em; }
+    .price-box .sub { font-size: 0.84rem; opacity: 0.85; margin-top: 6px; }
+    .calc-summary {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .demo-disclaimer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 0.88rem; font-weight: 700; color: var(--primary); }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #fdeae4;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Package */
+    .package-section { background: var(--primary); color: #eef2f7; }
+    .package-section .eyebrow { color: #ff9c7d; }
+    .package-section .section-title { color: #fff; }
+    .package-section .section-sub { color: #bec8d6; }
+    .pkg-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .pkg-card h3 { color: #fff; margin-bottom: 8px; font-size: 1.08rem; }
+    .pkg-card p { color: #cfd8e4; font-size: 0.93rem; }
+    .pricing-bar {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+    }
+    .price-tier { border-radius: 16px; padding: 24px; }
+    .price-tier.main { background: #fff; color: var(--ink); border: 2px solid #ff9c7d; }
+    .price-tier.anchor {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e4eaf2;
+    }
+    .tier-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .tier-price { font-size: 1.5rem; font-weight: 800; margin: 6px 0; }
+    .exclusivity {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 156, 125, 0.14);
+      border: 1px solid rgba(255, 156, 125, 0.36);
+      color: #ffd5c7;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #0c1016;
+      color: #a9b5c4;
+      padding: 36px 0;
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+    footer strong { color: #fff; }
+
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .hero-grid, .calc-wrap, .grid-3, .grid-2, .pricing-bar, .form-grid, .option-grid, .option-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 40px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="container">
+      <strong>Förhandsvisning för MEKIAN Bilverkstad AB (Täby)</strong> — Mobilanpassad verkstadssajt utan stavfel eller mallrester + 60s-priskalkylator + Kund- &amp; Jobbmaskinen.
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        MEKIAN Bilverkstad
+      </a>
+      <nav aria-label="Huvudmeny">
+        <a href="#tjanster">Tjänster</a>
+        <a href="#kalkylator">Priskalkylator</a>
+        <a href="#offert">Begär offert</a>
+        <a href="#paket">Ingår i paketet</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:087684570" class="btn btn-secondary">08-768 45 70</a>
+        <a href="#offert" class="btn btn-primary">Begär offert</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Nytorpsvägen 2A, Täby • Öppet även lördagar 10–16</div>
+          <h1>Bilservice, reparationer &amp; rostskydd för alla bilmärken i Täby.</h1>
+          <p class="lead">
+            På MEKIAN Bilverkstad AB servar och reparerar vi alla bilmärken, utför underredsbehandling (rostskydd) och hjälper dig med däckbyte, balansering och däckförvaring — så att du alltid känner dig trygg och nöjd.
+          </p>
+          <div class="hero-cta">
+            <a href="#kalkylator" class="btn btn-primary">Få prisuppskattning på 60 sek</a>
+            <a href="#offert" class="btn btn-secondary">Begär offert med reg.nr</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ Alla bilmärken</span>
+            <span>✓ Rostskydd &amp; däckförvaring</span>
+            <span>✓ Lördagsöppet 10:00–16:00</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Öppettider och snabbkontakt">
+          <h2>Öppettider i Täby</h2>
+          <table class="hours-table">
+            <tr><td>Måndag – fredag</td><td>07:00 – 17:00</td></tr>
+            <tr><td>Lördag</td><td>10:00 – 16:00</td></tr>
+            <tr><td>Söndag</td><td>Stängt</td></tr>
+          </table>
+          <div style="display:grid; gap:10px;">
+            <a href="tel:087684570" class="btn btn-dark" style="width:100%;">Ring verkstaden: 08-768 45 70</a>
+            <a href="tel:0739748797" class="btn btn-secondary" style="width:100%;">Mobil: 073-974 87 97</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tjanster">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Våra verkstadstjänster</div>
+          <h2 class="section-title">Allt din bil behöver på Nytorpsvägen 2A</h2>
+          <p class="section-sub">Tydliga besked, noggrant arbete och snabb service för alla bilmärken i Täby.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box">01</div>
+            <h3>Bilservice &amp; reparationer</h3>
+            <p>Service och reparationer för alla bilmärken — från löpande olje- och bromsservice till felsökning och större verkstadsjobb.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">02</div>
+            <h3>Underredsbehandling (rostskydd)</h3>
+            <p>Skydda bilen mot svenskt vägsalt och fukt med ordentlig underredsbehandling som förlänger bilens livslängd och andrahandsvärde.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">03</div>
+            <h3>Däckbyte, balansering &amp; förvaring</h3>
+            <p>Snabbt hjulskifte, noggrann balansering och smidig däckförvaring så att du slipper släpa tunga hjul inför varje säsong.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kalkylator" class="calc-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Interaktiv kalkylator</div>
+          <h2 class="section-title">Få prisuppskattning på 60 sekunder</h2>
+          <p class="section-sub">Välj tjänst och fordonstyp så räknar kalkylatorn ut ett riktpris direkt — skicka sedan med ditt registreringsnummer för exakt offert.</p>
+        </div>
+
+        <div class="calc-wrap">
+          <div class="calc-panel">
+            <div class="field-group">
+              <span class="field-label">1. Vad behöver bilen hjälp med?</span>
+              <div class="option-grid" id="svc-options">
+                <button type="button" class="opt-btn active" data-svc="Bilservice (alla märken)" data-min="2400" data-max="4200">
+                  Bilservice<small>Löpande service &amp; kontroll</small>
+                </button>
+                <button type="button" class="opt-btn" data-svc="Felsökning & reparation" data-min="1500" data-max="4800">
+                  Reparation / felsökning<small>Bromsar, chassi, motor</small>
+                </button>
+                <button type="button" class="opt-btn" data-svc="Underredsbehandling (rostskydd)" data-min="4500" data-max="7900">
+                  Rostskydd / underrede<small>Långsiktigt skydd mot salt</small>
+                </button>
+                <button type="button" class="opt-btn" data-svc="Däckbyte + balansering" data-min="550" data-max="1100">
+                  Däckbyte &amp; balansering<small>Snabbt säsongsbyte</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">2. Fordonstyp</span>
+              <div class="option-grid-3" id="car-options">
+                <button type="button" class="opt-btn active" data-car="Personbil" data-mult="1">
+                  Personbil<small>Standard</small>
+                </button>
+                <button type="button" class="opt-btn" data-car="SUV / Kombi" data-mult="1.15">
+                  SUV / större bil<small>+15% exempel</small>
+                </button>
+                <button type="button" class="opt-btn" data-car="Transportbil" data-mult="1.25">
+                  Transportbil<small>+25% exempel</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <span class="field-label">3. Tillval</span>
+              <div class="check-list">
+                <label class="check-item">
+                  <span><input type="checkbox" class="addon" value="Däckförvaring (1 säsong)" data-add="850" /> Däckförvaring (däckhotell per säsong)</span>
+                  <span>+ ca 850 kr</span>
+                </label>
+                <label class="check-item">
+                  <span><input type="checkbox" class="addon" value="Extra broms- & säkerhetskontroll" data-add="400" /> Extra broms- &amp; säkerhetskontroll</span>
+                  <span>+ ca 400 kr</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div class="price-box">
+              <div class="label">Uppskattat pris inkl. moms (demo-exempel)</div>
+              <div class="amount" id="calc-price">2 400 – 4 200 kr</div>
+              <div class="sub">Ange reg.nr i formuläret nedan för fast offert på din bil.</div>
+            </div>
+            <ul class="calc-summary" id="calc-summary">
+              <li><strong>Tjänst:</strong> Bilservice (alla märken)</li>
+              <li><strong>Fordon:</strong> Personbil</li>
+              <li><strong>Tillval:</strong> Inga valda</li>
+            </ul>
+            <button type="button" class="btn btn-primary" id="apply-calc" style="width:100%;">Begär exakt offert med reg.nr ↓</button>
+            <div class="demo-disclaimer">
+              <strong>Demo-notering:</strong> Beloppen är exempelintervall för att visa kalkylatorns funktion och är inte MEKIAN Bilverkstad AB:s officiella prislista. Era exakta riktpriser läggs in vid lansering.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offert">
+      <div class="container">
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <div class="eyebrow">Kontakt &amp; offert i Täby</div>
+            <h2 class="section-title">Begär offert eller boka verkstadstid</h2>
+            <p class="section-sub" style="margin-bottom:22px;">
+              Skicka ditt registreringsnummer och vad bilen behöver hjälp med, så återkommer vi snabbt med pris och ledig tid.
+            </p>
+            <div class="card" style="background:var(--surface-soft);">
+              <h3>MEKIAN Bilverkstad AB</h3>
+              <p style="margin-top:8px;">
+                <strong>Adress:</strong> Nytorpsvägen 2A, 183 53 Täby<br />
+                <strong>Telefon:</strong> <a href="tel:087684570" style="text-decoration:underline;">08-768 45 70</a> / <a href="tel:0739748797" style="text-decoration:underline;">073-974 87 97</a><br />
+                <strong>E-post:</strong> <a href="mailto:info@mekian.com" style="text-decoration:underline;">info@mekian.com</a><br />
+                <strong>Öppet:</strong> Mån–fre 07:00–17:00, Lör 10:00–16:00
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="lead-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="f-name">Ditt namn</label>
+                  <input id="f-name" type="text" required placeholder="För- och efternamn" />
+                </div>
+                <div class="form-group">
+                  <label for="f-reg">Registreringsnummer</label>
+                  <input id="f-reg" type="text" required placeholder="ABC 123" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="f-phone">Telefon</label>
+                  <input id="f-phone" type="tel" required placeholder="070-000 00 00" />
+                </div>
+                <div class="form-group">
+                  <label for="f-email">E-post</label>
+                  <input id="f-email" type="email" required placeholder="namn@exempel.se" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="f-msg">Vad behöver bilen hjälp med?</label>
+                <textarea id="f-msg" rows="4" required placeholder="T.ex. Årsservice, rostskydd eller däckbyte + balansering..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Begär offert</button>
+              <div class="form-status" id="form-status" role="status">
+                Tack! I den skarpa versionen går offertförfrågan direkt till MEKIAN Bilverkstad AB med bekräftelse till kunden.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paket" class="package-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Ingår i ditt paket — Kund- &amp; Jobbmaskinen</div>
+          <h2 class="section-title">Fånga varje bilägare i Täby — även när händerna är under huven</h2>
+          <p class="section-sub">Komplett 3-i-1-system byggt för lokala verkstäder: mobilanpassad hemsida med 60s-kalkylator, AI-röstagent på missade samtal och automatisk Google-recensionsmotor.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="pkg-card">
+            <h3>1. Mobilanpassad sajt + 60s-kalkylator</h3>
+            <p>Ersätter den låsta 1276px-sidan, rensar bort stavfel ("Bil reparatiner", "orginalservice") och malltexter ("BDS Kontakt", "some-randome-random") och gör det enkelt att begära offert med reg.nr.</p>
+          </div>
+          <div class="pkg-card">
+            <h3>2. AI-röstagent på missade samtal</h3>
+            <p>När ni står vid liften och inte kan svara tar en trevlig svensk AI-röstagent namn, registreringsnummer, ärende och telefonnummer och SMS:ar en sammanfattning direkt till er.</p>
+          </div>
+          <div class="pkg-card">
+            <h3>3. Automatisk Google-recensionsmotor</h3>
+            <p>Efter varje avslutat jobb skickas automatiskt en 1-klickslänk på SMS så att nöjda bilägare i Täby fyller på med 5-stjärniga Google-omdömen.</p>
+          </div>
+        </div>
+
+        <div class="pricing-bar">
+          <div class="price-tier main">
+            <span class="tier-badge">Rekommenderat — Komplett 3-i-1</span>
+            <h3>Kund- &amp; Jobbmaskinen</h3>
+            <div class="tier-price">4 900 kr setup + 1 495 kr/mån</div>
+            <p style="color:var(--muted); font-size:0.93rem;">Inkluderar ny mobilsajt med 60-sekunders kalkylator, AI-röstagent på missade samtal med SMS-sammanfattning, automatisk Google-recensionsmotor, drift och support.</p>
+          </div>
+          <div class="price-tier anchor">
+            <span style="font-size:0.8rem; font-weight:700; opacity:0.8;">Baspaket</span>
+            <h3 style="color:#fff; margin-top:6px;">Endast hemsida + drift</h3>
+            <div class="tier-price">1 500 kr setup + 299 kr/mån</div>
+            <p style="font-size:0.88rem; opacity:0.85;">Modern, mobiloptimerad verkstadssajt med säker drift — utan AI-röstagent och recensionsmotor.</p>
+          </div>
+        </div>
+
+        <div class="exclusivity">
+          Kommun-exklusivitet: Vi samarbetar bara med 1 bilverkstad per kommun — väljer ni att gå vidare låser vi Täby för MEKIAN Bilverkstad AB.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>MEKIAN Bilverkstad AB</strong> • Nytorpsvägen 2A, 183 53 Täby
+      </div>
+      <div>
+        Tel: <a href="tel:087684570" style="color:#fff;">08-768 45 70</a> • Mobil: <a href="tel:0739748797" style="color:#fff;">073-974 87 97</a> • <a href="mailto:info@mekian.com" style="color:#fff;">info@mekian.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let state = { svc: 'Bilservice (alla märken)', min: 2400, max: 4200, car: 'Personbil', mult: 1 };
+      const priceEl = document.getElementById('calc-price');
+      const summaryEl = document.getElementById('calc-summary');
+      const addons = Array.from(document.querySelectorAll('.addon'));
+
+      function fmt(n) {
+        return (Math.round(n / 50) * 50).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+      function update() {
+        const chosen = addons.filter(a => a.checked);
+        const addSum = chosen.reduce((s, a) => s + Number(a.dataset.add), 0);
+        const low = state.min * state.mult + addSum;
+        const high = state.max * state.mult + addSum;
+        priceEl.textContent = fmt(low) + ' – ' + fmt(high) + ' kr';
+        summaryEl.innerHTML =
+          '<li><strong>Tjänst:</strong> ' + state.svc + '</li>' +
+          '<li><strong>Fordon:</strong> ' + state.car + '</li>' +
+          '<li><strong>Tillval:</strong> ' + (chosen.length ? chosen.map(a => a.value).join(', ') : 'Inga valda') + '</li>';
+      }
+
+      document.querySelectorAll('#svc-options .opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#svc-options .opt-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.svc = btn.dataset.svc;
+          state.min = Number(btn.dataset.min);
+          state.max = Number(btn.dataset.max);
+          update();
+        });
+      });
+
+      document.querySelectorAll('#car-options .opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#car-options .opt-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.car = btn.dataset.car;
+          state.mult = Number(btn.dataset.mult);
+          update();
+        });
+      });
+
+      addons.forEach(a => a.addEventListener('change', update));
+
+      document.getElementById('apply-calc').addEventListener('click', () => {
+        const chosen = addons.filter(a => a.checked).map(a => a.value).join(', ') || 'Inga tillval';
+        const field = document.getElementById('f-msg');
+        field.value = 'Önskad tjänst: ' + state.svc + ' (' + state.car + '). Tillval: ' + chosen + '. Demo-uppskattning: ' + priceEl.textContent + '.';
+        document.getElementById('offert').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('f-reg').focus();
+      });
+
+      document.getElementById('lead-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('form-status').style.display = 'block';
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

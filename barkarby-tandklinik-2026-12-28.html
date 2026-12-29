@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barkarby Tandklinik AB — Allmän &amp; akut tandvård i Järfälla</title>
+  <meta name="description" content="Barkarby Tandklinik AB på Flygarvägen 29 i Järfälla (nära Barkarby station). Allmän- och akuttandvård i lugn, stressfri miljö — även för dig med tandvårdsrädsla." />
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    :root {
+      --bg: #f6fafb;
+      --surface: #ffffff;
+      --surface-soft: #eaf3f5;
+      --primary: #0f4c5c;
+      --primary-dark: #0a3540;
+      --accent: #2a8c82;
+      --accent-dark: #1f6f67;
+      --warm: #c97b4b;
+      --ink: #162328;
+      --muted: #4f646c;
+      --border: #d7e4e8;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(15, 76, 92, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .demo-bar {
+      background: var(--primary-dark);
+      color: #e4f2f4;
+      font-size: 0.875rem;
+      padding: 10px 0;
+      text-align: center;
+    }
+    .demo-bar strong { color: #9ee0d8; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 250, 251, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a { font-size: 0.94rem; font-weight: 600; color: var(--muted); transition: color .15s; }
+    nav a:hover { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: transform .12s, background .15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(42, 140, 130, 0.24);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-dark { background: var(--primary); color: #fff; }
+    .btn-dark:hover { background: var(--primary-dark); }
+
+    .hero { padding: 64px 0 56px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e1f1ef;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.1vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--primary-dark);
+      margin-bottom: 18px;
+    }
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 56ch;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.91rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card h2 {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 0.93rem;
+    }
+    .hours-table td {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .hours-table td:last-child { text-align: right; font-weight: 700; color: var(--primary); }
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    section { padding: 64px 0; }
+    .section-head { max-width: 680px; margin-bottom: 34px; }
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+    h2.section-title {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 76, 92, 0.04);
+    }
+    .card h3 { font-size: 1.08rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #e1f1ef;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    /* Calculator */
+    .calc-section {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .calc-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .calc-panel, .calc-result {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .field-group { margin-bottom: 22px; }
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .opt-btn {
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all .15s;
+    }
+    .opt-btn small { display: block; font-weight: 500; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+    .opt-btn.active {
+      border-color: var(--primary);
+      background: #e1f1ef;
+      color: var(--primary-dark);
+    }
+    .check-list { display: grid; gap: 10px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: var(--bg);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--primary); }
+    .price-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .price-box .label { font-size: 0.84rem; opacity: 0.84; margin-bottom: 6px; }
+    .price-box .amount { font-size: 1.95rem; font-weight: 800; letter-spacing: -0.02em; }
+    .price-box .sub { font-size: 0.84rem; opacity: 0.88; margin-top: 6px; }
+    .calc-summary {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .demo-disclaimer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 0.88rem; font-weight: 700; color: var(--primary-dark); }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #e1f1ef;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Package */
+    .package-section { background: var(--primary-dark); color: #edf5f6; }
+    .package-section .eyebrow { color: #9ee0d8; }
+    .package-section .section-title { color: #fff; }
+    .package-section .section-sub { color: #bdd5da; }
+    .pkg-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .pkg-card h3 { color: #fff; margin-bottom: 8px; font-size: 1.08rem; }
+    .pkg-card p { color: #cfe2e6; font-size: 0.93rem; }
+    .pricing-bar {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+    }
+    .price-tier { border-radius: 18px; padding: 24px; }
+    .price-tier.main { background: #fff; color: var(--ink); border: 2px solid #9ee0d8; }
+    .price-tier.anchor {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e4f1f3;
+    }
+    .tier-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .tier-price { font-size: 1.5rem; font-weight: 800; margin: 6px 0; }
+    .exclusivity {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(158, 224, 216, 0.14);
+      border: 1px solid rgba(158, 224, 216, 0.36);
+      color: #d6f6f2;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #07262e;
+      color: #a8c7ce;
+      padding: 36px 0;
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+    footer strong { color: #fff; }
+
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .hero-grid, .calc-wrap, .grid-4, .grid-3, .grid-2, .pricing-bar, .form-grid, .option-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 40px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="container">
+      <strong>Förhandsvisning för Barkarby Tandklinik AB (Järfälla)</strong> — Ny, mobiloptimerad kliniksajt utan mallrester ("Slider 1–4") + 60s-kalkylator + Kund- &amp; Jobbmaskinen.
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c-2.5 0-4 2.2-4 5 0 3.2 1.8 5.2 2.4 8.2.5 2.4 1.3 4.8 2.6 4.8 1.2 0 1.7-2.2 2.3-4.2.4-1.2 1-1.8 1.7-1.8s1.3.6 1.7 1.8c.6 2 1.1 4.2 2.3 4.2 1.3 0 2.1-2.4 2.6-4.8.6-3 2.4-5 2.4-8.2 0-2.8-1.5-5-4-5-1.7 0-3 .9-4 2-1-1.1-2.3-2-4-2Z"/></svg>
+        </span>
+        Barkarby Tandklinik
+      </a>
+      <nav aria-label="Huvudmeny">
+        <a href="#behandlingar">Behandlingar</a>
+        <a href="#kalkylator">Priskalkylator</a>
+        <a href="#boka">Boka tid</a>
+        <a href="#paket">Ingår i paketet</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:0859997630" class="btn btn-secondary">08-599 97 630</a>
+        <a href="#boka" class="btn btn-primary">Boka besök</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Flygarvägen 29, Järfälla • Nära Barkarby station</div>
+          <h1>Trygg allmän- och akuttandvård i lugn, stressfri miljö.</h1>
+          <p class="lead">
+            På Barkarby Tandklinik är du välkommen för allt inom allmän- och akuttandvård — från undersökningar, karies och tandlossning till akuta besvär och varsamt omhändertagande för dig med tandvårdsrädsla.
+          </p>
+          <div class="hero-cta">
+            <a href="#kalkylator" class="btn btn-primary">Få prisuppskattning på 60 sek</a>
+            <a href="#boka" class="btn btn-secondary">Skicka bokningsförfrågan</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ Allmän &amp; akut tandvård</span>
+            <span>✓ Varsamt för tandvårdsrädda</span>
+            <span>✓ Samarbete med specialister</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Öppettider och kontakt">
+          <h2>Öppettider i Barkarby</h2>
+          <table class="hours-table">
+            <tr><td>Måndag</td><td>10:00 – 18:00</td></tr>
+            <tr><td>Tisdag</td><td>10:00 – 18:00</td></tr>
+            <tr><td>Onsdag</td><td>08:00 – 15:00</td></tr>
+            <tr><td>Torsdag</td><td>08:00 – 16:00</td></tr>
+            <tr><td>Fredag</td><td>08:00 – 13:00</td></tr>
+          </table>
+          <a href="tel:0859997630" class="btn btn-dark" style="width:100%;">Ring mottagningen: 08-599 97 630</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="behandlingar">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Våra behandlingar</div>
+          <h2 class="section-title">Modernt utrustad mottagning med patienten i fokus</h2>
+          <p class="section-sub">Vi hjälper dig med alla vardagliga tandproblem och samarbetar med specialisttandläkare när det behövs.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">01</div>
+            <h3>Allmän tandvård</h3>
+            <p>Undersökningar, förebyggande vård och behandling av karies (hål i tänderna) och tandlossning för långsiktigt friska tänder.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">02</div>
+            <h3>Akuttandvård</h3>
+            <p>Snabb hjälp vid tandvärk, tandfrakturer, skador och infektioner så att du slipper gå med besvär i onödan.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">03</div>
+            <h3>Tandvårdsrädsla</h3>
+            <p>Har du dragit dig för att gå till tandläkaren? Vi tar oss tid i en lugn, stressfri miljö och anpassar besöket efter dig.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">04</div>
+            <h3>Specialistsamarbete</h3>
+            <p>Bred kompetens på plats i Barkarby och ett upparbetat samarbete med specialisttandläkare när särskild kompetens krävs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kalkylator" class="calc-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Interaktiv kalkylator</div>
+          <h2 class="section-title">Få prisuppskattning på 60 sekunder</h2>
+          <p class="section-sub">Välj vilken typ av besök du behöver så får du ett ungefärligt riktpris direkt inför din tidsbokning.</p>
+        </div>
+
+        <div class="calc-wrap">
+          <div class="calc-panel">
+            <div class="field-group">
+              <span class="field-label">1. Vad behöver du hjälp med?</span>
+              <div class="option-grid" id="visit-options">
+                <button type="button" class="opt-btn active" data-visit="Basundersökning" data-min="950" data-max="1250">
+                  Basundersökning<small>Kontroll + röntgen</small>
+                </button>
+                <button type="button" class="opt-btn" data-visit="Akutbesök" data-min="850" data-max="1650">
+                  Akuttandvård<small>Tandvärk, fraktur, infektion</small>
+                </button>
+                <button type="button" class="opt-btn" data-visit="Lagning (karies)" data-min="1200" data-max="2200">
+                  Lagning / karies<small>Beroende på omfattning</small>
+                </button>
+                <button type="button" class="opt-btn" data-visit="Tandlossning / förebyggande" data-min="1100" data-max="1800">
+                  Tandlossning &amp; rengöring<small>Förebyggande behandling</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <span class="field-label">2. Anpassning av besöket</span>
+              <div class="check-list">
+                <label class="check-item">
+                  <span><input type="checkbox" id="opt-fear" /> Jag har tandvårdsrädsla och önskar extra lugn start</span>
+                  <span>Noteras i bokningen</span>
+                </label>
+                <label class="check-item">
+                  <span><input type="checkbox" id="opt-atb" checked /> Räkna med allmänt tandvårdsbidrag (exempel -300 kr)</span>
+                  <span>-300 kr (exempel)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div class="price-box">
+              <div class="label">Uppskattad patientkostnad (demo-exempel)</div>
+              <div class="amount" id="calc-price">650 – 950 kr</div>
+              <div class="sub">Exakt kostnadsförslag ges alltid före behandling på kliniken.</div>
+            </div>
+            <ul class="calc-summary" id="calc-summary">
+              <li><strong>Besök:</strong> Basundersökning</li>
+              <li><strong>Tandvårdsrädsla:</strong> Nej</li>
+              <li><strong>Tandvårdsbidrag:</strong> Inkluderat (exempel)</li>
+            </ul>
+            <button type="button" class="btn btn-primary" id="apply-calc" style="width:100%;">Använd i bokningsförfrågan ↓</button>
+            <div class="demo-disclaimer">
+              <strong>Demo-notering:</strong> Beloppen är exempelintervall för att visa kalkylatorns funktion och är inte Barkarby Tandklinik AB:s officiella prislista. Era exakta priser läggs in vid lansering.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boka">
+      <div class="container">
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <div class="eyebrow">Hitta hit &amp; kontakta oss</div>
+            <h2 class="section-title">Boka tid på Flygarvägen 29 i Järfälla</h2>
+            <p class="section-sub" style="margin-bottom:22px;">
+              Mottagningen ligger bekvämt vid Barkarby station. Skicka en bokningsförfrågan eller ring oss direkt vid akuta besvär.
+            </p>
+            <div class="card" style="background:var(--surface-soft);">
+              <h3>Barkarby Tandklinik AB</h3>
+              <p style="margin-top:8px;">
+                <strong>Adress:</strong> Flygarvägen 29, 175 69 Järfälla (Tågstation: Barkarby)<br />
+                <strong>Telefon:</strong> <a href="tel:0859997630" style="text-decoration:underline;">08-599 97 630</a><br />
+                <strong>E-post:</strong> <a href="mailto:info@barkarbytandklinik.se" style="text-decoration:underline;">info@barkarbytandklinik.se</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="lead-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="f-name">Ditt namn</label>
+                  <input id="f-name" type="text" required placeholder="För- och efternamn" />
+                </div>
+                <div class="form-group">
+                  <label for="f-phone">Telefonnummer</label>
+                  <input id="f-phone" type="tel" required placeholder="070-000 00 00" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="f-email">E-post</label>
+                <input id="f-email" type="email" required placeholder="namn@exempel.se" />
+              </div>
+              <div class="form-group">
+                <label for="f-msg">Önskat besök &amp; tid</label>
+                <textarea id="f-msg" rows="4" required placeholder="T.ex. Basundersökning eller akutbesök, gärna måndag eller tisdag eftermiddag..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Skicka bokningsförfrågan</button>
+              <div class="form-status" id="form-status" role="status">
+                Tack! I den skarpa versionen går förfrågan direkt till Barkarby Tandklinik AB och bekräftas till patienten.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paket" class="package-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Ingår i ditt paket — Kund- &amp; Jobbmaskinen</div>
+          <h2 class="section-title">Fler nya patienter i Järfälla — utan missade samtal i behandlingsrummet</h2>
+          <p class="section-sub">Komplett 3-i-1-system som ger kliniken en modern hemsida, tar hand om missade samtal när ni behandlar patienter och bygger era Google-omdömen automatiskt.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="pkg-card">
+            <h3>1. Modern kliniksajt + 60s-kalkylator</h3>
+            <p>Tar bort "Slider 1–4" och engelska mallrester, ger tryggt första intryck i mobilen och låter patienter skicka bokningsförfrågan dygnet runt.</p>
+          </div>
+          <div class="pkg-card">
+            <h3>2. AI-röstagent på missade samtal</h3>
+            <p>När ni sitter med en patient svarar en lugn, svensk AI-röstagent på missade samtal, frågar om ärende (t.ex. akut eller undersökning) och SMS:ar en sammanfattning direkt till er.</p>
+          </div>
+          <div class="pkg-card">
+            <h3>3. Automatisk Google-recensionsmotor</h3>
+            <p>Skickar automatiskt en 1-klickslänk på SMS efter besöket så att nöjda patienter hjälper Barkarby Tandklinik synas högst på Google i Järfälla.</p>
+          </div>
+        </div>
+
+        <div class="pricing-bar">
+          <div class="price-tier main">
+            <span class="tier-badge">Rekommenderat — Komplett 3-i-1</span>
+            <h3>Kund- &amp; Jobbmaskinen</h3>
+            <div class="tier-price">4 900 kr setup + 1 495 kr/mån</div>
+            <p style="color:var(--muted); font-size:0.93rem;">Inkluderar ny hemsida med 60-sekunders kalkylator, AI-röstagent på missade samtal med SMS-sammanfattning, automatisk Google-recensionsmotor, drift och support.</p>
+          </div>
+          <div class="price-tier anchor">
+            <span style="font-size:0.8rem; font-weight:700; opacity:0.8;">Baspaket</span>
+            <h3 style="color:#fff; margin-top:6px;">Endast hemsida + drift</h3>
+            <div class="tier-price">1 500 kr setup + 299 kr/mån</div>
+            <p style="font-size:0.88rem; opacity:0.85;">Modern, mobiloptimerad kliniksajt med säker drift — utan AI-röstagent och recensionsmotor.</p>
+          </div>
+        </div>
+
+        <div class="exclusivity">
+          Kommun-exklusivitet: Vi samarbetar bara med 1 privat tandklinik per kommun — väljer ni att gå vidare låser vi Järfälla för Barkarby Tandklinik AB.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Barkarby Tandklinik AB</strong> • Flygarvägen 29, 175 69 Järfälla (Barkarby station)
+      </div>
+      <div>
+        Tel: <a href="tel:0859997630" style="color:#fff;">08-599 97 630</a> • E-post: <a href="mailto:info@barkarbytandklinik.se" style="color:#fff;">info@barkarbytandklinik.se</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let state = { visit: 'Basundersökning', min: 950, max: 1250 };
+      const priceEl = document.getElementById('calc-price');
+      const summaryEl = document.getElementById('calc-summary');
+      const fearEl = document.getElementById('opt-fear');
+      const atbEl = document.getElementById('opt-atb');
+
+      function fmt(n) {
+        return Math.max(0, Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+      function update() {
+        const discount = atbEl.checked ? 300 : 0;
+        const low = Math.max(350, state.min - discount);
+        const high = Math.max(550, state.max - discount);
+        priceEl.textContent = fmt(low) + ' – ' + fmt(high) + ' kr';
+        summaryEl.innerHTML =
+          '<li><strong>Besök:</strong> ' + state.visit + '</li>' +
+          '<li><strong>Tandvårdsrädsla:</strong> ' + (fearEl.checked ? 'Ja, önskar extra lugn start' : 'Nej') + '</li>' +
+          '<li><strong>Tandvårdsbidrag:</strong> ' + (atbEl.checked ? 'Exempelavdrag (-300 kr) inkluderat' : 'Ej inräknat') + '</li>';
+      }
+
+      document.querySelectorAll('#visit-options .opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#visit-options .opt-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.visit = btn.dataset.visit;
+          state.min = Number(btn.dataset.min);
+          state.max = Number(btn.dataset.max);
+          update();
+        });
+      });
+
+      fearEl.addEventListener('change', update);
+      atbEl.addEventListener('change', update);
+
+      document.getElementById('apply-calc').addEventListener('click', () => {
+        const field = document.getElementById('f-msg');
+        field.value = 'Önskat besök: ' + state.visit + (fearEl.checked ? ' (har tandvårdsrädsla, önskar extra lugn start)' : '') + '. Demo-uppskattning: ' + priceEl.textContent + '.';
+        document.getElementById('boka').scrollIntoView({ behavior: 'smooth' });
+        field.focus();
+      });
+
+      document.getElementById('lead-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('form-status').style.display = 'block';
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

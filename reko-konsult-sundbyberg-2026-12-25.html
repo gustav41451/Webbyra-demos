@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REKO Konsult — Personlig redovisningsbyrå i centrala Sundbyberg</title>
+  <meta name="description" content="REKO Konsult (Reko ME Konsult AB) på Esplanaden 20 i Sundbyberg. Tre redovisningskonsulter sedan 2007 för små och medelstora aktiebolag. Boka kostnadsfritt första möte." />
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #edf1f6;
+      --primary: #102336;
+      --primary-mid: #1c3957;
+      --accent: #b68d40;
+      --accent-dark: #96722f;
+      --ink: #16202a;
+      --muted: #526170;
+      --border: #dce3ec;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(16, 35, 54, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .demo-bar {
+      background: var(--primary);
+      color: #dbe6f2;
+      font-size: 0.875rem;
+      padding: 10px 0;
+      text-align: center;
+    }
+    .demo-bar strong { color: #e9c983; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 248, 251, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #e9c983;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a { font-size: 0.94rem; font-weight: 600; color: var(--muted); transition: color .15s; }
+    nav a:hover { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: transform .12s, background .15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(182, 141, 64, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-dark {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-dark:hover { background: var(--primary-mid); }
+
+    /* Hero */
+    .hero { padding: 64px 0 56px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e8eef5;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 56ch;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.91rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card h2 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0 20px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+    .stat-box span { font-size: 0.84rem; color: var(--muted); }
+
+    section { padding: 64px 0; }
+    .section-head { max-width: 680px; margin-bottom: 34px; }
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+    h2.section-title {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(16, 35, 54, 0.04);
+    }
+    .card h3 { font-size: 1.08rem; color: var(--primary); margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #e8eef5;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    /* Calculator */
+    .calc-section {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .calc-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .calc-panel, .calc-result {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .field-group { margin-bottom: 22px; }
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .opt-btn {
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all .15s;
+    }
+    .opt-btn small { display: block; font-weight: 500; color: var(--muted); font-size: 0.77rem; margin-top: 2px; }
+    .opt-btn.active {
+      border-color: var(--primary);
+      background: #e8eef5;
+      color: var(--primary);
+    }
+    .check-list { display: grid; gap: 10px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: var(--bg);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--primary); }
+    .price-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .price-box .label { font-size: 0.84rem; opacity: 0.82; margin-bottom: 6px; }
+    .price-box .amount { font-size: 1.95rem; font-weight: 800; letter-spacing: -0.02em; }
+    .price-box .sub { font-size: 0.84rem; opacity: 0.85; margin-top: 6px; }
+    .calc-summary {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .demo-disclaimer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+
+    /* Team & Contact */
+    .contact-person {
+      padding: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    .contact-person strong { color: var(--primary); display: block; margin-bottom: 4px; }
+    .contact-person a { text-decoration: underline; color: var(--primary-mid); font-size: 0.92rem; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 0.88rem; font-weight: 700; color: var(--primary); }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #e8eef5;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Package */
+    .package-section { background: var(--primary); color: #eef3f8; }
+    .package-section .eyebrow { color: #e9c983; }
+    .package-section .section-title { color: #fff; }
+    .package-section .section-sub { color: #bfd0e2; }
+    .pkg-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .pkg-card h3 { color: #fff; margin-bottom: 8px; font-size: 1.08rem; }
+    .pkg-card p { color: #cddbea; font-size: 0.93rem; }
+    .pricing-bar {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+    }
+    .price-tier { border-radius: 16px; padding: 24px; }
+    .price-tier.main { background: #fff; color: var(--ink); border: 2px solid #e9c983; }
+    .price-tier.anchor {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e4edf6;
+    }
+    .tier-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .tier-price { font-size: 1.5rem; font-weight: 800; margin: 6px 0; }
+    .exclusivity {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(233, 201, 131, 0.14);
+      border: 1px solid rgba(233, 201, 131, 0.38);
+      color: #f7e4b6;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #0a1724;
+      color: #a9bdd1;
+      padding: 36px 0;
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+    footer strong { color: #fff; }
+
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .hero-grid, .calc-wrap, .grid-4, .grid-3, .grid-2, .pricing-bar, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .option-grid { grid-template-columns: 1fr; }
+      .hero { padding: 40px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="container">
+      <strong>Förhandsvisning för REKO Konsult (Sundbyberg)</strong> — Modern ersättare till den äldre Hemsida24-sajten + 60-sekunders priskalkylator + Kund- &amp; Jobbmaskinen.
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">RK</span>
+        REKO Konsult
+      </a>
+      <nav aria-label="Huvudmeny">
+        <a href="#tjanster">Tjänster</a>
+        <a href="#kalkylator">Priskalkylator</a>
+        <a href="#kontakt">Boka möte</a>
+        <a href="#paket">Ingår i paketet</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:08280033" class="btn btn-secondary">08-28 00 33</a>
+        <a href="#kontakt" class="btn btn-primary">Kostnadsfritt möte</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Personlig redovisningsbyrå i centrala Sundbyberg • Sedan 2007</div>
+          <h1>Trygg redovisning för små och medelstora aktiebolag.</h1>
+          <p class="lead">
+            Hos REKO Konsult på Esplanaden 20 i Sundbyberg möter du tre erfarna redovisningskonsulter som hjälper ditt aktiebolag med löpande bokföring, moms, deklarationer, bokslut och ekonomisk rådgivning.
+          </p>
+          <div class="hero-cta">
+            <a href="#kalkylator" class="btn btn-primary">Få prisuppskattning på 60 sek</a>
+            <a href="#kontakt" class="btn btn-secondary">Boka kostnadsfritt första möte</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ Verksamma sedan 2007</span>
+            <span>✓ Esplanaden 20, Sundbyberg</span>
+            <span>✓ Kostnadsfritt första möte</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Om REKO Konsult">
+          <h2>Personlig kontakt — utan krångel</h2>
+          <p style="color:var(--muted); font-size:0.94rem;">
+            Vi har lång erfarenhet av redovisning och ett brett kontaktnät inom företagsekonomiska frågor. Vi träffas gärna personligen för att gå igenom vad som passar just ditt bolag.
+          </p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <strong>Sedan 2007</strong>
+              <span>Erfarenhet av aktiebolag</span>
+            </div>
+            <div class="stat-box">
+              <strong>3 konsulter</strong>
+              <span>Personlig kontakt i Sundbyberg</span>
+            </div>
+          </div>
+          <a href="#kontakt" class="btn btn-dark" style="width:100%;">Boka kostnadsfritt första möte</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tjanster">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Våra tjänster</div>
+          <h2 class="section-title">Ekonomitjänster anpassade för ditt aktiebolag</h2>
+          <p class="section-sub">Välj helhetsansvar eller stöd i utvalda delar — alltid med tydlig dialog och personlig rådgivning.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="icon-box">01</div>
+            <h3>Löpande bokföring</h3>
+            <p>Ordning och reda på fakturor, kvitton och löpande rapporter så att du har full koll på bolagets resultat månad för månad.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">02</div>
+            <h3>Moms &amp; deklarationer</h3>
+            <p>Korrekt och punktlig momsredovisning samt inkomstdeklarationer för både bolaget och ägaren — utan onödig stress vid deadline.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">03</div>
+            <h3>Bokslut &amp; årsredovisning</h3>
+            <p>Kvalitetssäkrat årsbokslut och årsredovisning enligt gällande regelverk, redo att gås igenom i lugn och ro.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">04</div>
+            <h3>Ekonomisk rådgivning</h3>
+            <p>Bollplank i företagsekonomiska frågor med stöd av ett starkt lokalt kontaktnät när ditt bolag växer eller förändras.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kalkylator" class="calc-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Interaktiv kalkylator</div>
+          <h2 class="section-title">Få prisuppskattning på 60 sekunder</h2>
+          <p class="section-sub">Uppskatta ditt aktiebolags redovisningsbehov direkt och ta med underlaget in i ett kostnadsfritt första möte.</p>
+        </div>
+
+        <div class="calc-wrap">
+          <div class="calc-panel">
+            <div class="field-group">
+              <span class="field-label">1. Ungefärligt antal verifikationer / fakturor per månad</span>
+              <div class="option-grid" id="vol-options">
+                <button type="button" class="opt-btn active" data-vol="1–40 verifikationer/mån" data-min="2200" data-max="3200">
+                  Litet AB<small>1–40 / månad</small>
+                </button>
+                <button type="button" class="opt-btn" data-vol="41–100 verifikationer/mån" data-min="3800" data-max="5400">
+                  Växande AB<small>41–100 / månad</small>
+                </button>
+                <button type="button" class="opt-btn" data-vol="100+ verifikationer/mån" data-min="5900" data-max="8500">
+                  Större flöde<small>100+ / månad</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">2. Antal lönekörningar per månad</span>
+              <div class="option-grid" id="emp-options">
+                <button type="button" class="opt-btn active" data-emp="0–1 lön" data-add="0">
+                  0–1 person<small>Ägarledd</small>
+                </button>
+                <button type="button" class="opt-btn" data-emp="2–5 löner" data-add="900">
+                  2–5 personer<small>+ ca 900 kr/mån</small>
+                </button>
+                <button type="button" class="opt-btn" data-emp="6+ löner" data-add="1900">
+                  6+ personer<small>+ ca 1 900 kr/mån</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <span class="field-label">3. Tjänster som ska ingå</span>
+              <div class="check-list">
+                <label class="check-item">
+                  <span><input type="checkbox" class="addon" value="Bokslut & årsredovisning (utslaget per månad)" data-add="750" checked /> Bokslut &amp; årsredovisning</span>
+                  <span>+ ca 750 kr/mån</span>
+                </label>
+                <label class="check-item">
+                  <span><input type="checkbox" class="addon" value="Löpande ekonomisk rådgivning" data-add="600" /> Löpande ekonomisk rådgivning</span>
+                  <span>+ ca 600 kr/mån</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div class="price-box">
+              <div class="label">Uppskattad månadskostnad exkl. moms (demo-exempel)</div>
+              <div class="amount" id="calc-price">2 950 – 3 950 kr/mån</div>
+              <div class="sub">Exakt upplägg går vi igenom på vårt kostnadsfria första möte.</div>
+            </div>
+            <ul class="calc-summary" id="calc-summary">
+              <li><strong>Volym:</strong> 1–40 verifikationer/mån</li>
+              <li><strong>Löner:</strong> 0–1 lön</li>
+              <li><strong>Tillval:</strong> Bokslut &amp; årsredovisning</li>
+            </ul>
+            <button type="button" class="btn btn-primary" id="apply-calc" style="width:100%;">Ta med till kostnadsfritt möte ↓</button>
+            <div class="demo-disclaimer">
+              <strong>Demo-notering:</strong> Intervallen ovan är exempel för att demonstrera kalkylatorn och utgör inte REKO Konsults officiella prislista. Era egna riktpriser läggs in vid lansering.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container">
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <div class="eyebrow">Kontakt i Sundbyberg</div>
+            <h2 class="section-title">Boka ett kostnadsfritt första möte</h2>
+            <p class="section-sub">
+              Vi träffar gärna dig på vårt kontor i centrala Sundbyberg för att prata om vad vi kan göra för ditt företag och besluta om ett framtida samarbete.
+            </p>
+
+            <div class="contact-person">
+              <strong>REKO Konsult (Reko ME Konsult AB)</strong>
+              Esplanaden 20, 172 68 Sundbyberg<br />
+              Tel: <a href="tel:08280033">08-28 00 33</a> • E-post: <a href="mailto:info@rekokonsult.se">info@rekokonsult.se</a>
+            </div>
+            <div class="contact-person">
+              <strong>Madeleine Englund</strong>
+              <a href="tel:0704534391">070-453 43 91</a> • <a href="mailto:madeleine@rekokonsult.se">madeleine@rekokonsult.se</a>
+            </div>
+            <div class="contact-person">
+              <strong>Charlotta Tunerholt</strong>
+              <a href="tel:0709152022">070-915 20 22</a> • <a href="mailto:charlotta@rekokonsult.se">charlotta@rekokonsult.se</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="lead-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="f-name">Ditt namn</label>
+                  <input id="f-name" type="text" required placeholder="För- och efternamn" />
+                </div>
+                <div class="form-group">
+                  <label for="f-company">Företag (AB)</label>
+                  <input id="f-company" type="text" required placeholder="Företagsnamn AB" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="f-phone">Telefon</label>
+                  <input id="f-phone" type="tel" required placeholder="070-000 00 00" />
+                </div>
+                <div class="form-group">
+                  <label for="f-email">E-post</label>
+                  <input id="f-email" type="email" required placeholder="namn@foretag.se" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="f-msg">Vad behöver ditt bolag hjälp med?</label>
+                <textarea id="f-msg" rows="4" required placeholder="Beskriv kort ditt bolag och vilka ekonomitjänster du söker..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Begär kostnadsfritt första möte</button>
+              <div class="form-status" id="form-status" role="status">
+                Tack! I den skarpa versionen skickas förfrågan direkt till REKO Konsult med bekräftelse till kunden.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paket" class="package-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Ingår i ditt paket — Kund- &amp; Jobbmaskinen</div>
+          <h2 class="section-title">Ett digitalt första intryck som matchar er erfarenhet sedan 2007</h2>
+          <p class="section-sub">Komplett 3-i-1-system som omvandlar fler lokala bolag i Sundbyberg till bokade kundmöten — även mitt i boksluts- och deklarationssäsongen.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="pkg-card">
+            <h3>1. Modern sajt + 60s-kalkylator</h3>
+            <p>Ersätter den äldre Hemsida24-sajten med en snabb, förtroendeingivande mobilsajt, tydliga tjänster, kontaktformulär och 60-sekunders priskalkylator.</p>
+          </div>
+          <div class="pkg-card">
+            <h3>2. AI-röstagent på missade samtal</h3>
+            <p>När ni sitter i kundmöte eller bokslut svarar en trevlig svensk AI-röstagent, fångar bolagsnamn, ärende och nummer och skickar en SMS-sammanfattning direkt.</p>
+          </div>
+          <div class="pkg-card">
+            <h3>3. Automatisk Google-recensionsmotor</h3>
+            <p>Samlar löpande in verifierade Google-omdömen via en 1-klickslänk på SMS så att nya företagare i Sundbyberg direkt ser att ni är en trygg byrå.</p>
+          </div>
+        </div>
+
+        <div class="pricing-bar">
+          <div class="price-tier main">
+            <span class="tier-badge">Rekommenderat — Komplett 3-i-1</span>
+            <h3>Kund- &amp; Jobbmaskinen</h3>
+            <div class="tier-price">4 900 kr setup + 1 495 kr/mån</div>
+            <p style="color:var(--muted); font-size:0.93rem;">Inkluderar ny hemsida med 60-sekunders kalkylator, AI-röstagent på missade samtal med SMS-sammanfattning, automatisk Google-recensionsmotor, drift och support.</p>
+          </div>
+          <div class="price-tier anchor">
+            <span style="font-size:0.8rem; font-weight:700; opacity:0.8;">Baspaket</span>
+            <h3 style="color:#fff; margin-top:6px;">Endast hemsida + drift</h3>
+            <div class="tier-price">1 500 kr setup + 299 kr/mån</div>
+            <p style="font-size:0.88rem; opacity:0.85;">Modern, mobiloptimerad hemsida med säker drift — utan AI-röstagent och recensionsmotor.</p>
+          </div>
+        </div>
+
+        <div class="exclusivity">
+          Kommun-exklusivitet: Vi samarbetar bara med 1 redovisningsbyrå per kommun — väljer ni att gå vidare låser vi Sundbyberg för REKO Konsult.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>REKO Konsult</strong> (Reko ME Konsult AB) • Esplanaden 20, 172 68 Sundbyberg
+      </div>
+      <div>
+        Tel: <a href="tel:08280033" style="color:#fff;">08-28 00 33</a> • E-post: <a href="mailto:info@rekokonsult.se" style="color:#fff;">info@rekokonsult.se</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let state = { vol: '1–40 verifikationer/mån', min: 2200, max: 3200, emp: '0–1 lön', empAdd: 0 };
+      const priceEl = document.getElementById('calc-price');
+      const summaryEl = document.getElementById('calc-summary');
+      const addons = Array.from(document.querySelectorAll('.addon'));
+
+      function fmt(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+      function update() {
+        const chosen = addons.filter(a => a.checked);
+        const addSum = chosen.reduce((s, a) => s + Number(a.dataset.add), 0);
+        const low = state.min + state.empAdd + addSum;
+        const high = state.max + state.empAdd + addSum;
+        priceEl.textContent = fmt(low) + ' – ' + fmt(high) + ' kr/mån';
+        summaryEl.innerHTML =
+          '<li><strong>Volym:</strong> ' + state.vol + '</li>' +
+          '<li><strong>Löner:</strong> ' + state.emp + '</li>' +
+          '<li><strong>Tillval:</strong> ' + (chosen.length ? chosen.map(a => a.value).join(', ') : 'Endast löpande bokföring & moms') + '</li>';
+      }
+
+      document.querySelectorAll('#vol-options .opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#vol-options .opt-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.vol = btn.dataset.vol;
+          state.min = Number(btn.dataset.min);
+          state.max = Number(btn.dataset.max);
+          update();
+        });
+      });
+
+      document.querySelectorAll('#emp-options .opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#emp-options .opt-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.emp = btn.dataset.emp;
+          state.empAdd = Number(btn.dataset.add);
+          update();
+        });
+      });
+
+      addons.forEach(a => a.addEventListener('change', update));
+
+      document.getElementById('apply-calc').addEventListener('click', () => {
+        const chosen = addons.filter(a => a.checked).map(a => a.value).join(', ') || 'Löpande bokföring & moms';
+        const field = document.getElementById('f-msg');
+        field.value = 'Behov: ' + state.vol + ', ' + state.emp + '. Önskade delar: ' + chosen + '. Demo-uppskattning: ' + priceEl.textContent + '.';
+        document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+        field.focus();
+      });
+
+      document.getElementById('lead-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('form-status').style.display = 'block';
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>
