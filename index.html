@@ -342,7 +342,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 36px;color:var(--muted);f
         <div class="num">02</div>
         <svg class="ficon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
         <h3>Svensk AI-röstagent för missade samtal (24/7)</h3>
-        <p>Svarar på naturlig svenska inom 2 sekunder när ni sitter med kund eller har stängt. Ställer rätt frågor, kvalificerar ärendet och skickar en sammanfattning via SMS eller bokar tiden direkt.</p>
+        <p>Svarar på naturlig svenska inom 2 sekunder när ni sitter med kund eller har stängt. Ställer rätt frågor, kvalificerar ärendet och skickar en sammanfattning via SMS eller bokar tiden direkt. 100 samtalsminuter per månad ingår.</p>
       </article>
       <article class="fcard">
         <div class="num">03</div>
@@ -400,7 +400,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 36px;color:var(--muted);f
         </div>
         <div class="payback"><i class="chk">✓</i><span id="payback">Bara 1 räddad kund betalar hela paketet med råge.</span></div>
         <a class="btn btn-lime" href="mailto:gustav.ericsson.work@gmail.com?subject=Demo%20-%20Kund-%20%26%20Jobbmaskinen">Visa hur vi stoppar läckan →</a>
-        <p class="calc-fine">Uppskattning baserad på era egna siffror (52 veckor per år). Månadsavgiften för Kund- &amp; Jobbmaskinen är 1 495 kr.</p>
+        <p class="calc-fine">Uppskattning baserad på era egna siffror (52 veckor per år). Månadsavgiften för Kund- &amp; Jobbmaskinen är 500 kr.</p>
       </div>
     </div>
   </div>
@@ -454,8 +454,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 36px;color:var(--muted);f
       <article class="pcard">
         <div class="pname">Bara hemsidan</div>
         <h3>Baspaket</h3>
-        <div class="price-row"><span class="amt">1 500 kr</span><span class="per">setup</span></div>
-        <div class="price-month">+ <b>299 kr/mån</b></div>
+        <div class="price-row"><span class="amt">1 500 kr</span><span class="per">engångspris</span></div>
+        <div class="price-month">Drift inkluderad, <b>ingen månadsavgift</b></div>
         <ul class="plist">
           <li><i class="chk">✓</i> Modern företagshemsida</li>
           <li><i class="chk">✓</i> Mobiloptimerad design</li>
@@ -467,12 +467,12 @@ footer{border-top:1px solid var(--line);padding:44px 0 36px;color:var(--muted);f
         <span class="ribbon">★ Rekommenderad</span>
         <div class="pname">Allt ingår</div>
         <h3>Kund- &amp; Jobbmaskinen</h3>
-        <div class="price-row"><span class="amt">4 900 kr</span><span class="per">setup</span></div>
-        <div class="price-month">+ <b>1 495 kr/mån</b></div>
+        <div class="price-row"><span class="amt">1 750 kr</span><span class="per">setup</span></div>
+        <div class="price-month">+ <b>500 kr/mån</b></div>
         <ul class="plist">
           <li><i class="chk">✓</i> Allt i Baspaket</li>
           <li><i class="chk">✓</i> Interaktiv 60s-priskalkylator</li>
-          <li><i class="chk">✓</i> Svensk AI-röstagent (24/7)</li>
+          <li><i class="chk">✓</i> Svensk AI-röstagent (24/7), 100 samtalsminuter per månad ingår</li>
           <li><i class="chk">✓</i> Automatisk Google-recensionsmotor</li>
           <li><i class="chk">✓</i> Kommunexklusivitet</li>
           <li><i class="chk">✓</i> Ingen lång bindningstid</li>
@@ -515,7 +515,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 36px;color:var(--muted);f
 
 <script>
 (function(){
-  var FEE = 1495;
+  var FEE = 500;
   var calls = document.getElementById('calls'),
       value = document.getElementById('value'),
       rate  = document.getElementById('rate');
@@ -544,9 +544,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 36px;color:var(--muted);f
     if (need === 1) {
       txt = v >= FEE * 1.5
         ? 'Bara 1 räddad kund betalar hela paketet med råge.'
-        : 'Bara 1 räddad kund per månad täcker hela månadsavgiften på 1 495 kr.';
+        : 'Bara 1 räddad kund per månad täcker hela månadsavgiften på 500 kr.';
     } else {
-      txt = 'Bara ' + need + ' räddade kunder per månad täcker hela månadsavgiften på 1 495 kr.';
+      txt = 'Bara ' + need + ' räddade kunder per månad täcker hela månadsavgiften på 500 kr.';
     }
     document.getElementById('payback').textContent = txt;
     [calls, value, rate].forEach(fill);
