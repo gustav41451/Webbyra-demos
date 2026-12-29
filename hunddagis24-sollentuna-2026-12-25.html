@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hunddagis24 AB — Tryggt hunddagis &amp; hundbutik i Sollentuna</title>
+  <meta name="description" content="Hunddagis24 AB på Kyrkvägen 1A i Sollentuna. Två dagliga promenader, lek, vila, behandlingar, matbeställning och hundbutik. 4,9 av 5 på Google (103 omdömen)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-soft: #f2ece2;
+      --primary: #1f4d3a;
+      --primary-dark: #153628;
+      --accent: #d97736;
+      --accent-dark: #b95f23;
+      --ink: #1d2420;
+      --muted: #55615a;
+      --border: #e5ddd0;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(21, 54, 40, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top demo banner */
+    .demo-bar {
+      background: var(--primary-dark);
+      color: #e9f2ed;
+      font-size: 0.875rem;
+      padding: 10px 0;
+      text-align: center;
+    }
+    .demo-bar strong { color: #f6c28b; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a { font-size: 0.95rem; font-weight: 600; color: var(--muted); transition: color .15s; }
+    nav a:hover { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform .12s, background .15s, box-shadow .15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(217, 119, 54, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-dark {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-dark:hover { background: var(--primary-dark); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e6f0ea;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--primary-dark);
+      margin-bottom: 18px;
+    }
+    .hero p.lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 56ch;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .stars { color: #e09123; letter-spacing: 1px; }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card-badge {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero-card h2 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+    .schedule-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .schedule-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 12px;
+      font-size: 0.93rem;
+    }
+    .schedule-tag {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+    h2.section-title {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .section-sub { color: var(--muted); font-size: 1.02rem; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(21, 54, 40, 0.04);
+    }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #e6f0ea;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Calculator */
+    .calc-section {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .calc-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .calc-panel, .calc-result {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .field-group { margin-bottom: 22px; }
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .opt-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all .15s;
+    }
+    .opt-btn small { display: block; font-weight: 500; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+    .opt-btn.active {
+      border-color: var(--primary);
+      background: #e6f0ea;
+      color: var(--primary-dark);
+    }
+    .check-list { display: grid; gap: 10px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: var(--bg);
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--primary); }
+    .price-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .price-box .label { font-size: 0.85rem; opacity: 0.85; margin-bottom: 6px; }
+    .price-box .amount { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .price-box .sub { font-size: 0.85rem; opacity: 0.88; margin-top: 6px; }
+    .calc-summary {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .demo-disclaimer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 0.88rem; font-weight: 700; color: var(--primary-dark); }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #e6f0ea;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.93rem;
+    }
+
+    /* 3-in-1 Package Section */
+    .package-section {
+      background: var(--primary-dark);
+      color: #f4f7f5;
+    }
+    .package-section .eyebrow { color: #f6c28b; }
+    .package-section .section-title { color: #fff; }
+    .package-section .section-sub { color: #c7d8cf; }
+    .pkg-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .pkg-card h3 { color: #fff; margin-bottom: 8px; font-size: 1.1rem; }
+    .pkg-card p { color: #d3e2da; font-size: 0.94rem; }
+    .pricing-bar {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+    }
+    .price-tier {
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .price-tier.main {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid #f6c28b;
+    }
+    .price-tier.anchor {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e6efe9;
+    }
+    .tier-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .tier-price {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 6px 0;
+    }
+    .exclusivity {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(246, 194, 139, 0.14);
+      border: 1px solid rgba(246, 194, 139, 0.38);
+      color: #fce2c4;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #10261d;
+      color: #b7cbc0;
+      padding: 36px 0;
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+    footer strong { color: #fff; }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero-grid, .calc-wrap, .grid-3, .grid-2, .pricing-bar, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .option-grid { grid-template-columns: 1fr; }
+      .hero { padding: 40px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="container">
+      <strong>Förhandsvisning för Hunddagis24 AB (Sollentuna)</strong> — Ny, mobiloptimerad sajt + 60-sekunders priskalkylator + 3-i-1-paketet Kund- &amp; Jobbmaskinen.
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+        </span>
+        Hunddagis24 Sollentuna
+      </a>
+      <nav aria-label="Huvudmeny">
+        <a href="#tjanster">Dagis &amp; butik</a>
+        <a href="#kalkylator">Priskalkylator</a>
+        <a href="#intresse">Intresseanmälan</a>
+        <a href="#paket">Ingår i paketet</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:0700662020" class="btn btn-secondary">070-066 20 20</a>
+        <a href="#intresse" class="btn btn-primary">Sök dagisplats</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span>4,9 av 5 på Google (103 omdömen) • Sollentuna</span>
+          </div>
+          <h1>Trygga dagar fyllda av lek, motion och vila för din hund.</h1>
+          <p class="lead">
+            På Hunddagis24 på Kyrkvägen 1A i Sollentuna får din hund två härliga promenader varje dag, social stimulans med hundkompisar, behandlingar, matbeställning och tillgång till vår egen hundbutik.
+          </p>
+          <div class="hero-cta">
+            <a href="#kalkylator" class="btn btn-primary">Få prisuppskattning på 60 sek</a>
+            <a href="#intresse" class="btn btn-secondary">Skicka intresseanmälan</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item">✓ Kyrkvägen 1A, 192 72 Sollentuna</div>
+            <div class="trust-item">✓ Två promenader varje dag</div>
+            <div class="trust-item">✓ Egen hundbutik &amp; behandlingar</div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="En vanlig dag på Hunddagis24">
+          <span class="hero-card-badge">En vanlig dag hos oss</span>
+          <h2>Rutin, gemenskap och lugn återhämtning</h2>
+          <ul class="schedule-list">
+            <li>
+              <span class="schedule-tag">Förmiddag</span>
+              <div><strong>Första långpromenaden</strong> med social stimulans tillsammans med hundkompisarna.</div>
+            </li>
+            <li>
+              <span class="schedule-tag">Mitt på dagen</span>
+              <div><strong>Vila och matbeställning</strong> i trygg miljö så varje hund får återhämta sig ordentligt.</div>
+            </li>
+            <li>
+              <span class="schedule-tag">Eftermiddag</span>
+              <div><strong>Andra promenaden &amp; lek</strong> innan det är dags att åka hem nöjd och trött.</div>
+            </li>
+          </ul>
+          <a href="tel:0700662020" class="btn btn-dark" style="width:100%;">Ring oss på 070-066 20 20</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tjanster">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Allt under samma tak i Sollentuna</div>
+          <h2 class="section-title">Hunddagis, behandlingar, hundbutik och årligt öppet hus</h2>
+          <p class="section-sub">Vi gör vardagen enklare för dig som hundägare — och roligare för din fyrbenta vän.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            </div>
+            <h3>Tryggt hunddagis</h3>
+            <p>Dagar med två dagliga promenader — en på förmiddagen och en på eftermiddagen — kombinerat med social stimulans, lek och vila i lugna grupper.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <h3>Hundbutik &amp; matbeställning</h3>
+            <p>Hundmat med hög kötthalt, ekologisk hundvård, kosttillskott och godis. Beställ enkelt i samband med att du lämnar eller hämtar din hund.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Behandlingar &amp; öppet hus</h3>
+            <p>Få hjälp med skötsel och behandlingar i vardagen. Varje år bjuder vi dessutom in till öppet hus med samarbetspartners, aktiviteter, fika och mingel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kalkylator" class="calc-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Interaktiv kalkylator</div>
+          <h2 class="section-title">Få prisuppskattning på 60 sekunder</h2>
+          <p class="section-sub">Välj upplägg för din hund så räknar kalkylatorn ut ett riktpris direkt — sedan kan du skicka intresseanmälan med ett klick.</p>
+        </div>
+
+        <div class="calc-wrap">
+          <div class="calc-panel">
+            <div class="field-group">
+              <span class="field-label">1. Vilket upplägg passar din vardag?</span>
+              <div class="option-grid" id="plan-options">
+                <button type="button" class="opt-btn active" data-plan="Heltid (5 dagar/v)" data-min="3800" data-max="4400">
+                  Heltid<small>5 dagar / vecka</small>
+                </button>
+                <button type="button" class="opt-btn" data-plan="Deltid (3 dagar/v)" data-min="2700" data-max="3200">
+                  Deltid<small>3 dagar / vecka</small>
+                </button>
+                <button type="button" class="opt-btn" data-plan="Deltid (2 dagar/v)" data-min="2000" data-max="2400">
+                  Flex / 2 dagar<small>2 dagar / vecka</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">2. Hur många hundar vill du anmäla?</span>
+              <div class="option-grid" id="dog-options">
+                <button type="button" class="opt-btn active" data-dogs="1" data-mult="1">
+                  1 hund<small>Ordinarie plats</small>
+                </button>
+                <button type="button" class="opt-btn" data-dogs="2" data-mult="1.8">
+                  2 hundar<small>Exempel syskonrabatt</small>
+                </button>
+                <button type="button" class="opt-btn" data-dogs="Valp" data-mult="1.05">
+                  Valp / inskolning<small>Extra lugn start</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <span class="field-label">3. Vill du lägga till något från butiken eller behandlingar?</span>
+              <div class="check-list">
+                <label class="check-item">
+                  <span><input type="checkbox" class="addon" value="Behandling / skötsel" data-add="350" /> Behandling &amp; löpande skötsel</span>
+                  <span>+ ca 350 kr/mån</span>
+                </label>
+                <label class="check-item">
+                  <span><input type="checkbox" class="addon" value="Matbeställning / foderpaket" data-add="450" /> Matbeställning (hög kötthalt)</span>
+                  <span>+ ca 450 kr/mån</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div class="price-box">
+              <div class="label">Uppskattad månadskostnad (demo-exempel)</div>
+              <div class="amount" id="calc-price">3 800 – 4 400 kr/mån</div>
+              <div class="sub">Inkl. två dagliga promenader, lek och vila i Sollentuna.</div>
+            </div>
+            <ul class="calc-summary" id="calc-summary">
+              <li><strong>Upplägg:</strong> Heltid (5 dagar/v)</li>
+              <li><strong>Hund:</strong> 1 hund</li>
+              <li><strong>Tillval:</strong> Inga valda</li>
+            </ul>
+            <button type="button" class="btn btn-primary" id="apply-calc" style="width:100%;">Använd i intresseanmälan ↓</button>
+            <div class="demo-disclaimer">
+              <strong>Demo-notering:</strong> Beloppen ovan är exempelintervall för att visa kalkylatorns funktion och är inte Hunddagis24 AB:s officiella prislista. Vid lansering lägger vi in era exakta priser.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="intresse">
+      <div class="container">
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <div class="eyebrow">Kontakt &amp; intresseanmälan</div>
+            <h2 class="section-title">Välkommen att söka dagisplats i Sollentuna</h2>
+            <p class="section-sub" style="margin-bottom:22px;">
+              Berätta kort om din hund och vilka dagar du behöver hjälp, så återkommer vi så snart vi kan. Vill du hellre ringa når du oss direkt på telefon.
+            </p>
+            <div class="card" style="background:var(--surface-soft);">
+              <h3>Hunddagis24 AB</h3>
+              <p style="margin-top:8px;">
+                <strong>Adress:</strong> Kyrkvägen 1A, 192 72 Sollentuna<br />
+                <strong>Telefon:</strong> <a href="tel:0700662020" style="text-decoration:underline;">070-066 20 20</a><br />
+                <strong>E-post:</strong> <a href="mailto:info@bffhunddagis.se" style="text-decoration:underline;">info@bffhunddagis.se</a><br />
+                <strong>Org.nr:</strong> 559227-1505
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="lead-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="f-name">Ditt namn</label>
+                  <input id="f-name" type="text" required placeholder="För- och efternamn" />
+                </div>
+                <div class="form-group">
+                  <label for="f-phone">Telefonnummer</label>
+                  <input id="f-phone" type="tel" required placeholder="070-000 00 00" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="f-email">E-post</label>
+                <input id="f-email" type="email" required placeholder="namn@exempel.se" />
+              </div>
+              <div class="form-group">
+                <label for="f-dog">Ras, ålder och önskat upplägg</label>
+                <textarea id="f-dog" rows="4" required placeholder="T.ex. Labrador, 2 år, önskar heltid från nästa månad..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Skicka intresseanmälan</button>
+              <div class="form-status" id="form-status" role="status">
+                Tack! I den skarpa versionen går din intresseanmälan direkt till Hunddagis24 AB och bekräftas via SMS/mejl.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paket" class="package-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Ingår i ditt paket — Kund- &amp; Jobbmaskinen</div>
+          <h2 class="section-title">Byggd för att fånga varje ny hundägare i Sollentuna</h2>
+          <p class="section-sub">Mer än bara en ny hemsida — ett komplett 3-i-1-system som ser till att ni aldrig tappar en förfrågan när ni är ute på promenad med hundarna.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="pkg-card">
+            <h3>1. Modern sajt + 60s-kalkylator</h3>
+            <p>Snabbladdad, mobiloptimerad hemsida utan trasiga rubriker eller stavfel, med interaktiv prisuppskattning och direkt intresseanmälan.</p>
+          </div>
+          <div class="pkg-card">
+            <h3>2. AI-röstagent på missade samtal</h3>
+            <p>När ni är ute på promenad och inte kan svara svarar en trevlig svensk AI-röstagent, tar namn, hundinfo och telefonnummer och skickar en SMS-sammanfattning direkt till er.</p>
+          </div>
+          <div class="pkg-card">
+            <h3>3. Automatisk Google-recensionsmotor</h3>
+            <p>Ni har redan fantastiska 4,9/5 från 103 omdömen. Systemet skickar automatiskt en 1-klickslänk via SMS så att fler nöjda hundägare håller er etta på Google i Sollentuna.</p>
+          </div>
+        </div>
+
+        <div class="pricing-bar">
+          <div class="price-tier main">
+            <span class="tier-badge">Rekommenderat — Komplett 3-i-1</span>
+            <h3>Kund- &amp; Jobbmaskinen</h3>
+            <div class="tier-price">1 750 kr setup + 500 kr/mån</div>
+            <p style="color:var(--muted); font-size:0.93rem;">Inkluderar ny hemsida med 60-sekunders kalkylator, AI-röstagent på missade samtal med SMS-sammanfattning, automatisk Google-recensionsmotor, drift och löpande support. 100 samtalsminuter per månad ingår.</p>
+          </div>
+          <div class="price-tier anchor">
+            <span style="font-size:0.8rem; font-weight:700; opacity:0.8;">Baspaket</span>
+            <h3 style="color:#fff; margin-top:6px;">Endast hemsida + drift</h3>
+            <div class="tier-price">1 500 kr engångspris</div>
+            <p style="font-size:0.88rem; opacity:0.85;">Modern, mobiloptimerad hemsida. Drift inkluderad, ingen månadsavgift — utan AI-röstagent och recensionsmotor.</p>
+          </div>
+        </div>
+
+        <div class="exclusivity">
+          Kommun-exklusivitet: Vi samarbetar bara med 1 aktör per bransch i varje kommun — väljer ni att gå vidare låser vi Sollentuna för Hunddagis24 AB.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Hunddagis24 AB</strong> • Kyrkvägen 1A, 192 72 Sollentuna • Org.nr 559227-1505
+      </div>
+      <div>
+        Tel: <a href="tel:0700662020" style="color:#fff;">070-066 20 20</a> • E-post: <a href="mailto:info@bffhunddagis.se" style="color:#fff;">info@bffhunddagis.se</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let state = { plan: 'Heltid (5 dagar/v)', min: 3800, max: 4400, dogs: '1 hund', mult: 1 };
+      const priceEl = document.getElementById('calc-price');
+      const summaryEl = document.getElementById('calc-summary');
+      const addons = Array.from(document.querySelectorAll('.addon'));
+
+      function formatKr(n) {
+        return Math.round(n / 50) * 50;
+      }
+      function fmt(n) {
+        return formatKr(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+      function update() {
+        const chosenAddons = addons.filter(a => a.checked);
+        const addSum = chosenAddons.reduce((s, a) => s + Number(a.dataset.add), 0);
+        const low = state.min * state.mult + addSum;
+        const high = state.max * state.mult + addSum;
+        priceEl.textContent = fmt(low) + ' – ' + fmt(high) + ' kr/mån';
+        summaryEl.innerHTML =
+          '<li><strong>Upplägg:</strong> ' + state.plan + '</li>' +
+          '<li><strong>Hund:</strong> ' + state.dogs + '</li>' +
+          '<li><strong>Tillval:</strong> ' + (chosenAddons.length ? chosenAddons.map(a => a.value).join(', ') : 'Inga valda') + '</li>';
+      }
+
+      document.querySelectorAll('#plan-options .opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#plan-options .opt-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.plan = btn.dataset.plan;
+          state.min = Number(btn.dataset.min);
+          state.max = Number(btn.dataset.max);
+          update();
+        });
+      });
+
+      document.querySelectorAll('#dog-options .opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#dog-options .opt-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.dogs = btn.dataset.dogs === '1' ? '1 hund' : btn.dataset.dogs === '2' ? '2 hundar' : 'Valp / inskolning';
+          state.mult = Number(btn.dataset.mult);
+          update();
+        });
+      });
+
+      addons.forEach(a => a.addEventListener('change', update));
+
+      document.getElementById('apply-calc').addEventListener('click', () => {
+        const chosen = addons.filter(a => a.checked).map(a => a.value).join(', ') || 'Inga tillval';
+        const field = document.getElementById('f-dog');
+        field.value = 'Önskat upplägg: ' + state.plan + ' (' + state.dogs + '). Tillval: ' + chosen + '. Demo-uppskattning: ' + priceEl.textContent + '.';
+        document.getElementById('intresse').scrollIntoView({ behavior: 'smooth' });
+        field.focus();
+      });
+
+      document.getElementById('lead-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('form-status').style.display = 'block';
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

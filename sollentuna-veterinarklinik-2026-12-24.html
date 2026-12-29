@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sollentuna Veterinärklinik AB — Personlig veterinär i Häggvik (4,6 ★)</title>
+  <meta name="description" content="Personlig och omtänksam veterinärklinik i Häggvik, Sollentuna. Veterinär Marie-Louise Svärd och assistent Kalle hjälper ditt husdjur med vaccination, hälsokontroll och vård. 4,6/5 på Google (198 omdömen).">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --surface: #ffffff;
+      --ink: #172621;
+      --muted: #52665f;
+      --forest: #194a3c;
+      --forest-dark: #11352b;
+      --sage: #e7f2ee;
+      --warm: #d9822b;
+      --warm-soft: #fdf3e7;
+      --border: #dce5e1;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(25, 74, 60, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top bar */
+    .topbar {
+      background: var(--forest-dark);
+      color: #e4f0ec;
+      font-size: 0.86rem;
+      padding: 8px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar a:hover { text-decoration: underline; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      color: var(--forest-dark);
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--forest);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .nav-links a:hover { color: var(--forest); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      border-radius: 11px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--forest);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(25, 74, 60, 0.24);
+    }
+    .btn-primary:hover { background: var(--forest-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--forest-dark);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--forest); }
+    .btn-sm { padding: 9px 15px; font-size: 0.875rem; }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 54px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--sage);
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+      color: var(--forest-dark);
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin: 0 0 26px;
+      max-width: 56ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Hours & quick contact card */
+    .info-card {
+      background: var(--forest);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .info-card h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .info-card p { margin: 0 0 18px; color: #cbe0d9; font-size: 0.93rem; }
+    .hours-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: grid;
+      gap: 7px;
+      font-size: 0.9rem;
+    }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 6px;
+    }
+    .hours-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .quick-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .quick-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Sections */
+    section { padding: 62px 0; }
+    .section-head { max-width: 650px; margin-bottom: 34px; }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      color: var(--forest-dark);
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(25, 74, 60, 0.03);
+    }
+    .card-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--sage);
+      color: var(--forest);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--forest-dark); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    /* 60-second Calculator */
+    .calc-band {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .calc-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+    }
+    .calc-group { margin-bottom: 18px; }
+    .calc-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--forest-dark);
+      margin-bottom: 8px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .calc-result {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .price-range {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      letter-spacing: -0.03em;
+      margin: 6px 0 10px;
+    }
+    .calc-disclaimer {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--sage);
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin: 14px 0 18px;
+    }
+
+    /* Booking form */
+    .form-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; gap: 14px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-grid label { display: block; font-size: 0.86rem; font-weight: 600; color: var(--forest-dark); margin-bottom: 5px; }
+    textarea { min-height: 96px; resize: vertical; }
+    .success-msg {
+      display: none;
+      background: #eaf7ef;
+      border: 1px solid #b5e0c5;
+      color: #165934;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.93rem;
+      font-weight: 500;
+    }
+
+    /* 3-in-1 Package Showcase Banner (Kund- & Jobbmaskinen) */
+    .package-band {
+      background: #101c18;
+      color: #eef5f2;
+      padding: 64px 0;
+    }
+    .package-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(217, 130, 43, 0.2);
+      color: #f6b874;
+      border: 1px solid rgba(217, 130, 43, 0.45);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .package-band h2 { color: #fff; margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2.1rem); letter-spacing: -0.02em; }
+    .package-sub { color: #b7ccc4; max-width: 66ch; margin: 0 0 28px; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 26px; }
+    .pkg-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .pkg-card h3 { margin: 0 0 8px; color: #fff; font-size: 1.05rem; }
+    .pkg-card p { margin: 0; color: #c1d4cd; font-size: 0.92rem; }
+    .pkg-pricing {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 22px 26px;
+    }
+    .excl-pill {
+      display: inline-block;
+      background: var(--warm);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      background: #0b1411;
+      color: #9cb2aa;
+      padding: 30px 0;
+      font-size: 0.86rem;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .calc-box, .form-wrap, .pkg-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .calc-box, .form-wrap { padding: 22px; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>Studievägen 2, Häggvik, Sollentuna · Veterinär Marie-Louise Svärd &amp; assistent Kalle</div>
+      <div>
+        <a href="tel:+46707223320">070-722 33 20</a> ·
+        <a href="tel:+4686231010">08-623 10 10</a> ·
+        <a href="mailto:boka@sollvet.se">boka@sollvet.se</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">SV</span>
+        <span>Sollentuna Veterinärklinik AB</span>
+      </a>
+      <nav class="nav-links" aria-label="Huvudmeny">
+        <a href="#tjanster">Vård &amp; tjänster</a>
+        <a href="#kalkylator">60s-prisuppskattning</a>
+        <a href="#boka">Boka tid</a>
+        <a href="#paket">Om demolösningen</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#boka">Boka besök</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">★ 4,6 / 5 på Google · 198 verifierade omdömen</span>
+          <h1>Din personliga veterinärklinik i Häggvik, Sollentuna</h1>
+          <p class="lead">
+            Hos oss möts du och ditt husdjur av veterinär Marie-Louise Svärd och assistent Kalle. Vi erbjuder trygg, personlig och omtänksam djursjukvård — utan stressen på stora djursjukhus.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#boka">Boka tid online</a>
+            <a class="btn btn-outline" href="#kalkylator">Få prisuppskattning på 60 sek</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ Hälsokontroll ingår vid vaccinering</span>
+            <span>✓ Drop-in för avmaskning</span>
+            <span>✓ Lugn &amp; personlig klinik i Häggvik</span>
+          </div>
+        </div>
+
+        <aside class="info-card" aria-label="Öppettider och kontakt">
+          <h2>Ordinarie öppettider</h2>
+          <p>Studievägen 2, Häggvik · Sollentuna</p>
+          <ul class="hours-list">
+            <li><span>Måndag</span><strong>10:00 – 17:00</strong></li>
+            <li><span>Tisdag</span><strong>10:00 – 16:00</strong></li>
+            <li><span>Onsdag</span><strong>15:00 – 19:00</strong></li>
+            <li><span>Torsdag</span><strong>10:00 – 16:00</strong></li>
+            <li><span>Fredag</span><strong>10:00 – 14:00</strong></li>
+            <li><span>Lördag – Söndag</span><strong>Stängt</strong></li>
+          </ul>
+          <a class="quick-btn" href="tel:+46707223320">
+            <span>Ring direkt: 070-722 33 20</span>
+            <span>→</span>
+          </a>
+          <a class="quick-btn" href="mailto:boka@sollvet.se">
+            <span>Mejla: boka@sollvet.se</span>
+            <span>→</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tjanster">
+      <div class="container">
+        <div class="section-head">
+          <h2>Trygg vård för ditt husdjur</h2>
+          <p>Vi har en genuin passion för djur och strävar alltid efter att ge ditt husdjur bästa möjliga omvårdnad i en lugn miljö.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-badge">01</div>
+            <h3>Vaccination &amp; hälsokontroll</h3>
+            <p>Vid vaccinering ingår normalt alltid en noggrann hälsokontroll av ditt djur utförd av veterinär Marie-Louise Svärd.</p>
+          </article>
+          <article class="card">
+            <div class="card-badge">02</div>
+            <h3>Avmaskning &amp; förebyggande</h3>
+            <p>Snabb och smidig hjälp med avmaskning (även drop-in på utvalda dagar), recept, ID-märkning och förebyggande råd.</p>
+          </article>
+          <article class="card">
+            <div class="card-badge">03</div>
+            <h3>Personlig veterinärvård</h3>
+            <p>Utredning, sårvård, kloklippning och rådgivning med samma trygga team varje gång du besöker oss i Häggvik.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc-band" id="kalkylator">
+      <div class="container">
+        <div class="section-head">
+          <h2>Få en prisuppskattning på 60 sekunder</h2>
+          <p>Välj djurslag och besökstyp så får du en snabb fingervisning och kan skicka en bokningsförfrågan direkt.</p>
+        </div>
+        <div class="calc-box">
+          <div>
+            <div class="calc-group">
+              <label>1. Vilket djur gäller besöket?</label>
+              <div class="chip-row" id="petChips">
+                <button type="button" class="chip active" data-pet="Hund" data-mult="1">Hund</button>
+                <button type="button" class="chip" data-pet="Katt" data-mult="0.9">Katt</button>
+                <button type="button" class="chip" data-pet="Smådjur" data-mult="0.85">Smådjur</button>
+              </div>
+            </div>
+            <div class="calc-group">
+              <label for="visitType">2. Vad behöver du hjälp med?</label>
+              <select id="visitType">
+                <option value="vaccination" data-min="650" data-max="950">Vaccination inkl. hälsokontroll</option>
+                <option value="halsokontroll" data-min="850" data-max="1300">Allmän hälsokontroll / besiktning</option>
+                <option value="avmaskning" data-min="350" data-max="600">Avmaskning / recept / intyg</option>
+                <option value="utredning" data-min="1100" data-max="2200">Klinisk undersökning / besvär</option>
+              </select>
+            </div>
+            <div class="calc-group">
+              <label for="petCount">3. Antal djur vid samma besök</label>
+              <select id="petCount">
+                <option value="1">1 djur</option>
+                <option value="2">2 djur</option>
+                <option value="3">3 djur</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <span class="pill" style="margin-bottom:8px;">Snabb riktuppskattning</span>
+              <div id="calcSummary" style="font-weight:600;color:var(--muted);font-size:0.93rem;">Hund · Vaccination inkl. hälsokontroll · 1 djur</div>
+              <div class="price-range" id="priceOutput">650 – 950 kr</div>
+              <div class="calc-disclaimer">
+                Exempelintervall i demoläge. Kliniken sätter alltid sina egna exakta priser i skarp version — exakt besked ges vid bokning.
+              </div>
+            </div>
+            <a class="btn btn-primary" href="#boka" id="calcToBook">Skicka bokningsförfrågan med mitt val →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boka">
+      <div class="container">
+        <div class="form-wrap">
+          <div>
+            <span class="pill">Snabb tidsbokning</span>
+            <h2 style="margin:0 0 12px;font-size:1.75rem;color:var(--forest-dark);letter-spacing:-0.02em;">Boka besök hos Marie-Louise &amp; Kalle</h2>
+            <p style="color:var(--muted);margin:0 0 18px;">Skicka en förfrågan så återkommer vi snabbt med föreslagen tid. Vid akuta frågor under öppettid, ring oss direkt.</p>
+            <p style="margin:0 0 8px;"><strong>Adress:</strong> Studievägen 2, Häggvik, Sollentuna</p>
+            <p style="margin:0 0 8px;"><strong>Telefon:</strong> <a href="tel:+46707223320">070-722 33 20</a> / <a href="tel:+4686231010">08-623 10 10</a></p>
+            <p style="margin:0;"><strong>E-post:</strong> <a href="mailto:boka@sollvet.se">boka@sollvet.se</a></p>
+          </div>
+
+          <form class="form-grid" id="bookForm">
+            <div class="field-row">
+              <div>
+                <label for="namn">Ditt namn</label>
+                <input id="namn" type="text" placeholder="För- och efternamn" required>
+              </div>
+              <div>
+                <label for="telefon">Telefonnummer</label>
+                <input id="telefon" type="tel" placeholder="070-123 45 67" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div>
+                <label for="epost">E-post</label>
+                <input id="epost" type="email" placeholder="namn@exempel.se" required>
+              </div>
+              <div>
+                <label for="djur">Djurslag &amp; namn</label>
+                <input id="djur" type="text" placeholder="T.ex. Hund, Bella" required>
+              </div>
+            </div>
+            <div>
+              <label for="arende">Ärende &amp; önskad dag/tid</label>
+              <textarea id="arende" placeholder="T.ex. årlig vaccination, hälsokontroll eller avmaskning..." required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Skicka bokningsförfrågan</button>
+            <div class="success-msg" id="bookSuccess">
+              Tack! Din förfrågan är mottagen (demoläge — i skarp drift går den direkt till boka@sollvet.se).
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="package-band" id="paket">
+      <div class="container">
+        <span class="package-badge">Förhandsvisning av Kund- &amp; Jobbmaskinen (3-i-1)</span>
+        <h2>Ingår i ert kompletta 3-i-1-paket för Sollentuna Veterinärklinik</h2>
+        <p class="package-sub">
+          Den här demon visar bara första delen. När vi kopplar på hela Kund- &amp; Jobbmaskinen tappar ni inga djurägare när ni står i behandlingsrummet och bygger ännu starkare försprång på Google Maps i Sollentuna.
+        </p>
+        <div class="pkg-grid">
+          <div class="pkg-card">
+            <h3>1. Modern hemsida + 60s-kalkylator</h3>
+            <p>Snabbladdad, mobilanpassad och felfri sajt (hejdå "Knapp 1", "Knapp 2" och trasiga öppettider) med enkel bokning och interaktiv prisuppskattning.</p>
+          </div>
+          <div class="pkg-card">
+            <h3>2. AI-röstagent på missade samtal</h3>
+            <p>Svarar varmt på svenska när Marie-Louise och Kalle är upptagna med patienter — fångar djurägarens namn, ärende och nummer och skickar en SMS-sammanfattning direkt.</p>
+          </div>
+          <div class="pkg-card">
+            <h3>3. Automatisk Google-recensionsmotor</h3>
+            <p>Efter varje avslutat besök får kunden en 1-klickslänk via SMS för att lämna en 5-stjärnig Google-recension, så ni växer vidare från 198 omdömen och dominerar Google Maps.</p>
+          </div>
+        </div>
+        <div class="pkg-pricing">
+          <div>
+            <span class="excl-pill">Kommun-exklusivitet: Bara 1 veterinärklinik i Sollentuna</span>
+            <div style="font-size:1.35rem;font-weight:800;color:#fff;">Komplett 3-i-1-paket: 1 750 kr setup + 500 kr/mån. 100 samtalsminuter per månad ingår.</div>
+            <div style="font-size:0.9rem;color:#b7ccc4;margin-top:4px;">Baspaket (enbart hemsida + drift): 1 500 kr engångspris, drift inkluderad, ingen månadsavgift</div>
+          </div>
+          <div style="font-size:0.9rem;color:#e4f0ec;max-width:34ch;">
+            Framtaget av Gustav Ericsson. Vi samarbetar bara med <strong>1 aktör per bransch i kommunen</strong> — först till kvarn i Sollentuna.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© Sollentuna Veterinärklinik AB · Studievägen 2, Häggvik, Sollentuna</span>
+      <span>Tel: 070-722 33 20 · boka@sollvet.se</span>
+    </div>
+  </footer>
+
+  <script>
+    let selectedPet = 'Hund';
+    let petMult = 1;
+    const visitEl = document.getElementById('visitType');
+    const countEl = document.getElementById('petCount');
+    const outEl = document.getElementById('priceOutput');
+    const sumEl = document.getElementById('calcSummary');
+    const arendeEl = document.getElementById('arende');
+
+    function updateCalc() {
+      const opt = visitEl.options[visitEl.selectedIndex];
+      const count = parseInt(countEl.value, 10);
+      const min = Math.round(parseInt(opt.dataset.min, 10) * petMult * count / 50) * 50;
+      const max = Math.round(parseInt(opt.dataset.max, 10) * petMult * count / 50) * 50;
+      outEl.textContent = min.toLocaleString('sv-SE') + ' – ' + max.toLocaleString('sv-SE') + ' kr';
+      sumEl.textContent = selectedPet + ' · ' + opt.text + ' · ' + count + (count === 1 ? ' djur' : ' djur');
+    }
+
+    document.querySelectorAll('#petChips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#petChips .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedPet = btn.dataset.pet;
+        petMult = parseFloat(btn.dataset.mult);
+        updateCalc();
+      });
+    });
+    visitEl.addEventListener('change', updateCalc);
+    countEl.addEventListener('change', updateCalc);
+    document.getElementById('calcToBook').addEventListener('click', () => {
+      arendeEl.value = 'Förfrågan från kalkylator: ' + sumEl.textContent + ' (riktuppskattning ' + outEl.textContent + ').';
+    });
+    document.getElementById('bookForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('bookSuccess').style.display = 'block';
+      e.target.reset();
+    });
+    updateCalc();
+  </script>
+</body>
+</html>
